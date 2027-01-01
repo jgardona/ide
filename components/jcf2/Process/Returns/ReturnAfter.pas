@@ -308,6 +308,14 @@ begin
   if (pt.TokenType = ttOf) and (pt.IsOnRightOf(nCaseStatement, ttCase)) then
     exit(True);
 
+  // Unleashed "match x of", and "match" alone when there is no subject
+  if (pt.Parent <> nil) and (pt.Parent.NodeType = nCaseStatement) and
+    (((pt.TokenType = ttOf) and (TSourceToken(pt.Parent.FirstSolidLeaf).TokenType = ttIdentifier)) or
+    ((pt = pt.Parent.FirstSolidLeaf) and (pt.TokenType = ttIdentifier) and
+    not pt.Parent.HasChildNode(nBlockHeaderExpr, 1))) then
+    // "match all" stays together
+    exit(not SameText(ptNext.SourceCode, 'all'));
+
   { record varaint with of}
   if (pt.TokenType = ttOf) and pt.HasParentNode(nRecordVariantSection, 1) then
     exit(True);

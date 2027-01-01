@@ -197,6 +197,14 @@ type
     procedure RecogniseCaseSelector(pbInExpression:boolean=false);
     procedure RecogniseCaseStmnt(pbInExpression:boolean=false);
     procedure RecogniseForStmnt;
+    // Unleashed statements
+    function SoftStatementNext(const aWord: string): boolean;
+    function TokenAfterBrackets: TTokenType;
+    function LockStatementNext: boolean;
+    function MatchHasSubject: boolean;
+    procedure RecogniseDeferStmnt;
+    procedure RecogniseLockStmnt;
+    procedure RecogniseMatch(const pbInExpression: boolean);
     procedure RecogniseIfStmnt;
     procedure RecogniseIfExpr;
     procedure RecogniseRepeatStmnt;
@@ -380,7 +388,7 @@ begin
     Clear;
     { read to end of file necessary?
     liIndex := 0;
-    while BufferTokens(liIndex).TokenType <> ttEOF do
+    while BufferTokens(liIndex).TokenType <> ttUnknown do
     begin
       BufferTokens(liIndex);
       inc(liIndex);
@@ -3011,6 +3019,10 @@ begin
     // nil, true, false
     Recognise(BuiltInConstants);
   end
+  else if SoftStatementNext('match') then
+  begin
+    RecogniseMatch(True);  // x := match y of ...
+  end
   else if (lt = ttOpenBracket) then
   begin
     Recognise(ttOpenBracket);
@@ -3460,7 +3472,13 @@ begin
   if not (lc.TokenType in BLOCK_END) then
   begin
 
-    if lc.TokenType in StructStatementWords then
+    if SoftStatementNext('defer') then
+      RecogniseDeferStmnt
+    else if SoftStatementNext('match') then
+      RecogniseMatch(False)
+    else if LockStatementNext then
+      RecogniseLockStmnt
+    else if lc.TokenType in StructStatementWords then
       RecogniseStructStmnt
     else
       RecogniseSimpleStmnt;
@@ -3911,6 +3929,153 @@ begin
   PopNode;
 end;
 
+// is the first solid token the soft keyword aWord, used as the start of a
+// construct rather than as an identifier? The token after it decides.
+function TBuildParseTree.SoftStatementNext(const aWord: string): boolean;
+const
+  // these follow an identifier: assignment, member, call, end of statement
+  AFTER_IDENTIFIER: TTokenTypeSet = [ttAssign, ttPlusAssign, ttMinusAssign,
+    ttTimesAssign, ttFloatDivAssign, ttDot, ttOpenSquareBracket, ttSemicolon,
+    ttHat, ttColon, ttCloseBracket, ttCloseSquareBracket, ttComma, ttEnd,
+    ttElse, ttUntil, ttEquals];
+var
+  lt: TTokenType;
+begin
+  result := SameText(fcTokenList.FirstSolidToken.SourceCode, aWord);
+  if not result then exit;
+  lt := fcTokenList.SolidTokenType(2);
+  if lt = ttOpenBracket then
+    // "match (a, b) of" as opposed to the call "match(a, b);"
+    result := SameText(aWord, 'match') and
+      not (TokenAfterBrackets in AFTER_IDENTIFIER + [ttDot])
+  else
+    result := not (lt in AFTER_IDENTIFIER);
+end;
+
+// the type of the token after the bracket pair that starts at the second token
+function TBuildParseTree.TokenAfterBrackets: TTokenType;
+var
+  liIndex, liDepth: integer;
+  lt: TTokenType;
+begin
+  liIndex := 2;
+  liDepth := 0;
+  repeat
+    lt := fcTokenList.SolidTokenType(liIndex);
+    if lt = ttOpenBracket then
+      Inc(liDepth)
+    else if lt = ttCloseBracket then
+      Dec(liDepth)
+    else if lt = ttUnknown then
+      exit(ttUnknown);
+    Inc(liIndex);
+  until liDepth = 0;
+  result := fcTokenList.SolidTokenType(liIndex);
+end;
+
+function TBuildParseTree.LockStatementNext: boolean;
+var
+  lsWord: string;
+  lt: TTokenType;
+begin
+  lsWord := fcTokenList.FirstSolidToken.SourceCode;
+  if not (SameText(lsWord, 'lock') or SameText(lsWord, 'trylock')) then
+    exit(False);
+  lt := fcTokenList.SolidTokenType(2);
+  if lt = ttOpenBracket then
+    lt := TokenAfterBrackets;
+  // "wait" is an ordinary identifier
+  result := (lt = ttDo) or ((lt = ttIdentifier) and SameText(lsWord, 'trylock'));
+end;
+
+procedure TBuildParseTree.RecogniseDeferStmnt;
+begin
+  Recognise(fcTokenList.FirstSolidTokenType);
+  RecogniseStatement;
+end;
+
+procedure TBuildParseTree.RecogniseLockStmnt;
+var
+  lbTry: boolean;
+begin
+  // (lock | trylock) ['(' ExprList ')'] ['wait' Expr] DO Statement [ELSE Statement]
+  PushNode(nWithStatement);
+  lbTry := SameText(fcTokenList.FirstSolidToken.SourceCode, 'trylock');
+  Recognise(fcTokenList.FirstSolidTokenType);
+  if fcTokenList.FirstSolidTokenType = ttOpenBracket then
+    RecogniseActualParams;
+  if SameText(fcTokenList.FirstSolidToken.SourceCode, 'wait') then
+  begin
+    Recognise(fcTokenList.FirstSolidTokenType);
+    RecogniseExpr(True);
+  end;
+  Recognise(ttDo);
+  RecogniseStatement;
+  if lbTry and (fcTokenList.FirstSolidTokenType = ttElse) then
+  begin
+    Recognise(ttElse);
+    RecogniseStatement;
+  end;
+  PopNode;
+end;
+
+// true when the match has a subject, "match x of", and not only conditions
+function TBuildParseTree.MatchHasSubject: boolean;
+var
+  liIndex: integer;
+  lt: TTokenType;
+begin
+  liIndex := 1;
+  repeat
+    lt := fcTokenList.SolidTokenType(liIndex);
+    Inc(liIndex);
+  until lt in [ttOf, ttColon, ttSemicolon, ttBegin, ttEnd, ttUnknown];
+  result := lt = ttOf;
+end;
+
+procedure TBuildParseTree.RecogniseMatch(const pbInExpression: boolean);
+var
+  lbSubject: boolean;
+begin
+  // MATCH [ALL] [Expr OF] CaseSelector... [ELSE ...] END
+  PushNode(nCaseStatement);
+  lbSubject := MatchHasSubject;
+  Recognise(fcTokenList.FirstSolidTokenType); // match
+  if SameText(fcTokenList.FirstSolidToken.SourceCode, 'all') and
+    not (fcTokenList.SolidTokenType(2) in [ttOf, ttColon, ttDot]) then
+    Recognise(fcTokenList.FirstSolidTokenType);
+
+  if lbSubject then
+  begin
+    PushNode(nBlockHeaderExpr);
+    RecogniseExpr(True);
+    PopNode;
+    Recognise(ttOf);
+  end;
+
+  while not (fcTokenList.FirstSolidTokenType in [ttElse, ttOtherwise, ttEnd]) do
+    RecogniseCaseSelector(pbInExpression);
+
+  if fcTokenList.FirstSolidTokenType in [ttElse, ttOtherwise] then
+  begin
+    PushNode(nElseCase);
+    Recognise(fcTokenList.FirstSolidTokenType);
+    if pbInExpression then
+    begin
+      RecogniseExpr(True);
+      RecogniseOptionalSemicolonBefore(ttEnd);
+    end
+    else
+      RecogniseStatementList([ttEnd]);
+    PopNode;
+  end;
+
+  if not pbInExpression then
+    RecogniseOptionalSemicolon;
+  Recognise(ttEnd);
+  PopNode;
+end;
+
 procedure TBuildParseTree.RecogniseRepeatStmnt;
 begin
   { RepeatStmt -> REPEAT Statement UNTIL Expression
@@ -4008,6 +4173,15 @@ begin
     PushNode(nLoopHeaderExpr);
     RecogniseExpr(True);
     PopNode;
+
+    // Unleashed: for i := a to b step c
+    if SameText(fcTokenList.FirstSolidToken.SourceCode, 'step') then
+    begin
+      Recognise(fcTokenList.FirstSolidTokenType);
+      PushNode(nLoopHeaderExpr);
+      RecogniseExpr(True);
+      PopNode;
+    end;
   end;
 
   Recognise(ttDo);

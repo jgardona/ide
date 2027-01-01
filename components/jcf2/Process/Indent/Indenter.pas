@@ -338,6 +338,15 @@ begin
   end;
 end;
 
+// the opening word of an Unleashed "match" or "lock", or the "else" of "trylock"
+function IsSoftBlockWord(const pt: TSourceToken): boolean;
+begin
+  Result := (pt.Parent <> nil) and
+    (pt.Parent.NodeType in [nCaseStatement, nWithStatement]) and
+    (((pt.TokenType = ttIdentifier) and (pt = pt.Parent.FirstSolidLeaf)) or
+    ((pt.TokenType = ttElse) and (pt.Parent.NodeType = nWithStatement)));
+end;
+
 function IsEndOfFinallyOrExceptBlock(const pt:TSourceToken):boolean;
 begin
   result := (pt.TokenType = ttEnd) and (pt.HasParentNode(nFinallyBlock,1) or pt.HasParentNode(nExceptBlock));
@@ -572,6 +581,9 @@ begin
         if pt.HasParentNode([nVarSection,nConstSection]) then
           Dec(liIndentCount);
       end
+      // "match", "lock" and "trylock" open a block but are not reserved words
+      else if IsSoftBlockWord(pt) then
+        Dec(liIndentCount)
       // outdent keywords that start and end the block
       else if pt.TokenType in BlockOutdentWords then
       begin
