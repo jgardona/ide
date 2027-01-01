@@ -11,6 +11,8 @@
 
 - The code formatter accepts auto-properties with `readonly;`, `writeonly;` or an initial value.
 - The code formatter accepts `defer`, `match`, `for ... step`, `lock` and `trylock`.
+- The code formatter accepts `autofree`, `async`, `await`, `sync`, `future of T`, `var` arguments
+  declared at the call and `with var`.
 
 - Qt6 on native Wayland: the completion list opens at the caret instead of in the middle of the
   screen, and hint windows are shown where they were asked for.
