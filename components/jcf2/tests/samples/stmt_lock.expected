@@ -1,0 +1,26 @@
+{$mode unleashed}
+program stmt_lock;
+
+uses
+  SysUtils;
+
+var
+  n, m: integer;
+
+begin
+  lock do
+    Inc(n);
+  lock(n) do begin
+    Inc(n);
+  end;
+  lock(n, m) do
+    Inc(m);
+  trylock do
+    Inc(n)
+  else
+    Inc(m);
+  trylock(n) wait 100 do
+    Inc(n)
+  else
+    Inc(m);
+end.

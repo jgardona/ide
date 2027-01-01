@@ -108,6 +108,13 @@ begin
   var first, second: string;
   if not Format(source, messages, first) then exit(messages.Last);
   if Significant(first) <> Significant(source) then exit('the code was changed');
+  // samples/<name>.expected, when present, fixes the layout of the result
+  var expected := ChangeFileExt(FileName, '.expected');
+  if FileExists(expected) then begin
+    lines.LoadFromFile(expected);
+    if TrimRight(first) <> TrimRight(lines.Text) then
+      exit('unexpected layout:' + LineEnding + first);
+  end;
   if not Format(first, messages, second) then exit('second pass: ' + messages.Last);
   if first <> second then exit('second pass gives different text');
   lines.Text := first;
