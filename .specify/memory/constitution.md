@@ -1,21 +1,14 @@
 <!--
 Sync Impact Report
 ==================
-Version change: (unfilled template) → 1.0.0
-Modified principles: none (initial adoption)
-Added principles:
-  I. Object-Oriented Design
-  II. SOLID Principles
-  III. Test-Driven Development
-  IV. Unleashed Pascal for New Code
-  V. Pascal Naming and Formatting
-  VI. Semantic Versioning
-  VII. Documentation and Release Notes
-Added sections: Technical Constraints, Development Workflow and Quality Gates, Governance
-Removed sections: none
-Follow-up TODOs:
-  - TODO(PROJECT_VERSION): choose the first SemVer number of the project and where it is recorded.
-  - Create unleashed/docs/RELEASE_NOTES.md with the first change made under this constitution.
+Version change: 1.0.0 → 1.1.0
+Reason: the project version was never advanced, because no first number and no place to record
+it had been chosen.
+Modified principles:
+  VI. Semantic Versioning (version file, first version, when and how to raise it)
+Modified sections: Development Workflow and Quality Gates (gate 4)
+Templates: none needs a change; CLAUDE.md added so that the bug commands follow this file.
+Follow-up TODOs: none
 -->
 
 # Unleashed Pascal IDE Constitution
@@ -81,7 +74,12 @@ Rationale: consistent code is easier to review, and unrelated reformatting cause
 - The project version MUST follow `MAJOR.MINOR.PATCH`.
 - MAJOR: incompatible changes to a public API, a package interface or a stored configuration
   format. MINOR: backward-compatible features. PATCH: backward-compatible fixes.
-- Every released change MUST advance the version according to the highest-impact change in it.
+- The project version is recorded only in `ide/packages/ideconfig/unleashedversion.inc`. It
+  starts at 1.0.0.
+- Every implemented spec MUST raise MINOR and every fixed bug MUST raise PATCH; an incompatible
+  change raises MAJOR instead. Numbers to the right of the raised one return to zero.
+- The change that does the work MUST also raise the version and record its release note under
+  the new number. If another branch took that number first, the next free one is used at merge.
 - The project version is distinct from the upstream Lazarus version in
   `ide/packages/ideconfig/version.inc`, which MUST NOT be changed for this purpose.
 
@@ -112,7 +110,7 @@ A change is complete only when all of these hold:
 1. Its tests were written first and now pass, along with the existing tests it can affect.
 2. The affected packages and the IDE build with the Unleashed Pascal compiler.
 3. Naming, formatting and compiler mode follow Principles IV and V.
-4. Documentation, release notes and, for a release, the version are updated.
+4. Documentation, release notes and the project version are updated.
 
 ## Governance
 
@@ -123,4 +121,4 @@ A change is complete only when all of these hold:
 - Every plan and code review MUST check compliance. A deviation MUST be justified in writing in
   the plan or pull request.
 
-**Version**: 1.0.0 | **Ratified**: 2027-01-01 | **Last Amended**: 2027-01-01
+**Version**: 1.1.0 | **Ratified**: 2027-01-01 | **Last Amended**: 2027-01-01

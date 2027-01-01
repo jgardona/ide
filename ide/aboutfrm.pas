@@ -186,7 +186,8 @@ const
 begin
   Notebook.PageIndex:=0;
   Caption:=lisAboutLazarus;
-  VersionLabel.Caption := lisVersion+': '+LazarusVersionStr;
+  VersionLabel.Caption := lisVersion+': '+UnleashedVersionStr
+                          +' (Lazarus '+LazarusVersionStr+')';
   RevisionLabel.Caption := lisRevision+LazarusRevisionStr;
   BuildDateLabel.Caption := lisBuildDate+': '+GetCustomBuildDate;
   FPCVersionLabel.Caption:= lisFPCVersion+{$I %FPCVERSION%};
@@ -239,7 +240,8 @@ end;
 
 procedure TAboutForm.miVerToClipboardClick(Sender: TObject);
 begin
-  Clipboard.AsText := 'Unleashed Pascal IDE ' + LazarusVersionStr + ' (rev ' + LazarusRevisionStr + ')' +
+  Clipboard.AsText := 'Unleashed Pascal IDE ' + UnleashedVersionStr +
+    ' (Lazarus ' + LazarusVersionStr + ', rev ' + LazarusRevisionStr + ')' +
     ' compiler ' + {$I %FPCVERSION%} + ' ' + PlatformLabel.Caption;
 end;
 

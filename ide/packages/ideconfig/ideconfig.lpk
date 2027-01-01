@@ -192,6 +192,10 @@ Files in this package are for the main configuration of the IDE."/>
         <Type Value="Include"/>
       </Item>
       <Item>
+        <Filename Value="unleashedversion.inc"/>
+        <Type Value="Include"/>
+      </Item>
+      <Item>
         <Filename Value="include\linux\lazconf.inc"/>
         <Type Value="Include"/>
       </Item>

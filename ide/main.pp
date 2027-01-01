@@ -9295,9 +9295,9 @@ begin
   rev := LazarusRevisionStr;
   if IsNumeric(rev) then
     NewCaption := Format(lisLazarusEditorV + ' r%s',
-                         [LazarusVersionStr, rev])
+                         [UnleashedVersionStr, rev])
   else
-    NewCaption := Format(lisLazarusEditorV, [LazarusVersionStr]);
+    NewCaption := Format(lisLazarusEditorV, [UnleashedVersionStr]);
   if MainBarSubTitle <> '' then
     NewCaption := AddToCaption(NewCaption, MainBarSubTitle);
 

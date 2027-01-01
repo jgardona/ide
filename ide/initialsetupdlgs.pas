@@ -868,7 +868,7 @@ end;
 
 procedure TInitialSetupDialog.UpdateCaptions;
 begin
-  Caption:=SimpleFormat(lisWelcomeToLazarusIDE, [LazarusVersionStr]);
+  Caption:=SimpleFormat(lisWelcomeToLazarusIDE, [UnleashedVersionStr]);
 
   StartIDEBitBtn.Caption:=lisStartIDE;
 

@@ -1,6 +1,11 @@
 # Unleashed Pascal IDE - Release Notes
 
-## Unreleased
+## 1.0.0
+
+### Versioning
+
+- The IDE has its own version, separate from the Lazarus version it is based on. It is shown in
+  the title bar and in Help > About, which also shows the Lazarus version.
 
 ### Documentation
 
@@ -9,6 +14,8 @@
 
 ### Fixed
 
+- Qt6 on native Wayland: resizing or moving a component in the form designer no longer lags
+  while designer hints are shown.
 - The code formatter accepts auto-properties with `readonly;`, `writeonly;` or an initial value.
 - The code formatter accepts `defer`, `match`, `for ... step`, `lock` and `trylock`.
 - The code formatter accepts `autofree`, `async`, `await`, `sync`, `future of T`, `var` arguments

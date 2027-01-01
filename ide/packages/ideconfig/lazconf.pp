@@ -52,6 +52,8 @@ uses
 
 const
   LazarusVersionStr = {$I version.inc};
+  // the version of this fork; the one above stays the upstream Lazarus version
+  UnleashedVersionStr = {$I unleashedversion.inc};
 var
   LazarusRevisionStr: string;
   LazarusBuildDateStr: string;

@@ -31,6 +31,7 @@ On top of the language support it ships a themed, single-window IDE and a librar
 
 ### Defaults and workflow
 
+- The IDE has its own version, shown in the title bar. Help > About also shows the Lazarus version it is based on.
 - **FpDebug** is the debugger backend when none is configured.
 - **Consolas** is the default editor font on Windows.
 - `Ctrl+Shift+F9` runs Clean up and Build; the code formatter has no default shortcut.

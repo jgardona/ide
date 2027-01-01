@@ -30,7 +30,7 @@ uses
   LCLVersion, InterfaceBase, LCLPlatformDef, LazVersion,
   lazmouseandkeyinput, Interfaces,
   TestLazXML, TestAvgLvlTree, TestLConvEncoding, TestLazFileUtils, TestLazUTF8,
-  TestLazLoggerCase, TestSearchPathProcs;
+  TestLazLoggerCase, TestSearchPathProcs, TestUnleashedVersion;
   
 type
 
