@@ -13,6 +13,8 @@
 - The code formatter accepts `defer`, `match`, `for ... step`, `lock` and `trylock`.
 - The code formatter accepts `autofree`, `async`, `await`, `sync`, `future of T`, `var` arguments
   declared at the call and `with var`.
+- The code formatter accepts interpolated and backtick strings, and triple-quoted strings in files
+  with LF line endings.
 
 - Qt6 on native Wayland: the completion list opens at the caret instead of in the middle of the
   screen, and hint windows are shown where they were asked for.
