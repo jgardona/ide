@@ -229,6 +229,16 @@ begin
     lbColor := ColorRef(ColorToRGB(AColor));
   end;
 
+  if LogBrush.lbStyle = BS_PATTERN then
+  begin
+    // not cached: the key would be the bitmap handle, and a new bitmap can get
+    // the handle of a freed one, which would return a brush with the old pixels
+    FReference._lclHandle := TLCLHandle(CreatePatternBrush(LogBrush.lbHatch));
+    FBrushHandleCached := False;
+    FInternalUpdateIndex := GraphicsUpdateCount;
+    Exit;
+  end;
+
   BrushResourceCache.Lock;
   try
     CachedBrush := BrushResourceCache.FindDescriptor(@LogBrush);
@@ -238,13 +248,10 @@ begin
       FReference._lclHandle := CachedBrush.Item.Handle;
     end else
     begin
-      if LogBrush.lbStyle <> BS_PATTERN then
-        if (LogBrush.lbStyle = BS_SOLID) and IsSysColor(TColorRef(AColor)) then
-          FReference._lclHandle := TLCLHandle(GetSysColorBrush(SysColorToSysColorIndex(AColor)))
-        else
-          FReference._lclHandle := TLCLHandle(CreateBrushIndirect(LogBrush))
+      if (LogBrush.lbStyle = BS_SOLID) and IsSysColor(TColorRef(AColor)) then
+        FReference._lclHandle := TLCLHandle(GetSysColorBrush(SysColorToSysColorIndex(AColor)))
       else
-        FReference._lclHandle := TLCLHandle(CreatePatternBrush(LogBrush.lbHatch));
+        FReference._lclHandle := TLCLHandle(CreateBrushIndirect(LogBrush));
       BrushResourceCache.AddResource(FReference.Handle, @LogBrush);
     end;
     FBrushHandleCached := True;

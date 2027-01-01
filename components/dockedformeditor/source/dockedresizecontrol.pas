@@ -29,15 +29,29 @@ uses
 
 type
 
+  { TFakeFocusEdit }
+
+  // OnEnter and OnExit only tell about focus moving inside the window, the
+  // messages also come when the window itself is activated or deactivated
+  TFakeFocusEdit = class(TEdit)
+  private
+    FOnFocusChange: TNotifyEvent;
+    procedure WMKillFocus(var Message: TLMKillFocus); message LM_KILLFOCUS;
+    procedure WMSetFocus(var Message: TLMSetFocus); message LM_SETFOCUS;
+  public
+    property OnFocusChange: TNotifyEvent read FOnFocusChange write FOnFocusChange;
+  end;
+
   { TResizeControl }
 
   TResizeControl = class(TWinControl)
   private
+    FBarsActive: Boolean;
     FBitmapBarActive: TBitmap;
     FBitmapBarInactive: TBitmap;
     FDesignForm: TDesignForm;
     FDesignerModified: Boolean;
-    FFakeFocusControl: TWinControl;
+    FFakeFocusControl: TFakeFocusEdit;
     FNewFormSize: TPoint;
     FOldBounds: TRect;
     FOldFakeMenuNeeded: Boolean;
@@ -52,7 +66,7 @@ type
     procedure CreateBarBitmaps;
     function  CurrentSizingOffset(Sender: TObject): TPoint;
     procedure EndFormSizeUpdate(Sender: TObject);
-    procedure FakeExitEnter(Sender: TObject);
+    procedure FakeFocusChange(Sender: TObject);
     procedure FakeKeyDown(Sender: TObject; var Key: Word; {%H-}Shift: TShiftState);
     procedure FakeKeyUp(Sender: TObject; var Key: Word; {%H-}Shift: TShiftState);
     procedure FakeMenuEnter(Sender: TObject);
@@ -70,6 +84,7 @@ type
     procedure SizerMouseUp(Sender: TObject; {%H-}Button: TMouseButton; {%H-}Shift: TShiftState; {%H-}X, {%H-}Y: Integer);
     procedure SetDesignForm(const AValue: TDesignForm);
     procedure TryBoundDesignForm;
+    procedure UpdateBarsActive({%H-}Data: PtrInt);
   public
     constructor Create(TheOwner: TComponent); override;
     destructor Destroy; override;
@@ -91,6 +106,20 @@ type
   end;
 
 implementation
+
+{ TFakeFocusEdit }
+
+procedure TFakeFocusEdit.WMKillFocus(var Message: TLMKillFocus);
+begin
+  inherited;
+  if Assigned(FOnFocusChange) then FOnFocusChange(Self);
+end;
+
+procedure TFakeFocusEdit.WMSetFocus(var Message: TLMSetFocus);
+begin
+  inherited;
+  if Assigned(FOnFocusChange) then FOnFocusChange(Self);
+end;
 
 { TResizerFrame }
 
@@ -182,9 +211,12 @@ begin
   FDesignForm.EndSizeUpdate;
 end;
 
-procedure TResizeControl.FakeExitEnter(Sender: TObject);
+procedure TResizeControl.FakeFocusChange(Sender: TObject);
 begin
-  Repaint;
+  if csDestroying in ComponentState then Exit;
+  // the focus is still moving, look at it when it has settled
+  Application.RemoveAsyncCalls(Self);
+  Application.QueueAsyncCall(@UpdateBarsActive, 0);
 end;
 
 procedure TResizeControl.FakeKeyDown(Sender: TObject; var Key: Word;
@@ -282,7 +314,7 @@ begin
   LPanel := TPanel(Sender);
   CreateBarBitmaps;
   LPanel.Canvas.Brush.Style := bsImage;
-  if IsFocused then
+  if FBarsActive then
     LPanel.Canvas.Brush.Bitmap := FBitmapBarActive
   else
     LPanel.Canvas.Brush.Bitmap := FBitmapBarInactive;
@@ -381,6 +413,20 @@ begin
     FakeMenu.Height := 0;
 end;
 
+procedure TResizeControl.UpdateBarsActive(Data: PtrInt);
+var
+  LActive: Boolean;
+  i: Integer;
+begin
+  LActive := IsFocused;
+  if FBarsActive = LActive then Exit;
+  FBarsActive := LActive;
+  // all bars together, so they never show different states
+  for i := 0 to ControlCount - 1 do
+    if Controls[i] is TBar then
+      Controls[i].Invalidate;
+end;
+
 constructor TResizeControl.Create(TheOwner: TComponent);
 begin
   inherited Create(TheOwner);
@@ -395,14 +441,15 @@ begin
   FResizeContainer.ResizeBars.OnPaint := @ResizeBarPaint;
   FResizeContainer.FakeMenu.OnEnter  := @FakeMenuEnter;
 
-  FFakeFocusControl := TEdit.Create(Self);
+  FFakeFocusControl := TFakeFocusEdit.Create(Self);
   FFakeFocusControl.Parent := Self;
   FFakeFocusControl.Top := -100;
   FFakeFocusControl.OnKeyDown := @FakeKeyDown;
   FFakeFocusControl.OnKeyUp := @FakeKeyUp;
   FFakeFocusControl.OnUTF8KeyPress := @FakeUTF8KeyPress;
-  FFakeFocusControl.OnEnter := @FakeExitEnter;
-  FFakeFocusControl.OnExit := @FakeExitEnter;
+  FFakeFocusControl.OnEnter := @FakeFocusChange;
+  FFakeFocusControl.OnExit := @FakeFocusChange;
+  FFakeFocusControl.OnFocusChange := @FakeFocusChange;
 
   CreateBarBitmaps;
 
@@ -413,6 +460,7 @@ end;
 
 destructor TResizeControl.Destroy;
 begin
+  Application.RemoveAsyncCalls(Self);
   DesignForm := nil;
   FBitmapBarInactive.Free;
   FBitmapBarActive.Free;

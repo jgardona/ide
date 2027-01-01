@@ -20716,7 +20716,10 @@ begin
       QEventWindowActivate:
       begin
         Result := inherited EventFilter(Sender, Event);
-        setFocus;
+        // a docked form gets this event too when the window around it is
+        // activated, it must not take the focus from the other controls there
+        if LCLObject.Parent = nil then
+          setFocus;
         BringDesignerToFront;
       end;
       QEventChildAdded,

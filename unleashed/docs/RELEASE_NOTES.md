@@ -23,3 +23,8 @@
   auto-properties. Write the accessor names to have them generated.
 - Class completion no longer fails with `expected ;, but = found` on an auto-property with an
   initializer, such as `property X: Integer = 5;`.
+- The border around a docked form no longer shows green and gray at the same time. It is green
+  while the designer has the focus and gray otherwise.
+- LCL: a brush with a bitmap pattern no longer paints the pixels of an earlier, freed bitmap.
+- Qt6: returning to the IDE window keeps the focus where it was. A docked form no longer takes it, so
+  a key such as Delete typed in another panel does not change the form.

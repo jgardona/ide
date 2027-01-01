@@ -32,7 +32,7 @@ uses
   // lazutils
   TestLazUtils, TestLazFileUtils, TestLazUTF8, TestLazUTF16, TestLConvEncoding, TestAvgLvlTree,
   // lcltests
-  TestPen, TestPreferredSize, TestTextStrings, TestListView, TestGraphUtil, TestLazCanvasCopyRect,
+  TestPen, TestBrush, TestPreferredSize, TestTextStrings, TestListView, TestGraphUtil, TestLazCanvasCopyRect,
   TestLazCanvas
   {$IFDEF LCLCustomDrawn}
   , TestCustomDrawnStretchMaskBlt

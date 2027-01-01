@@ -128,6 +128,11 @@
         <IsPartOfProject Value="True"/>
         <UnitName Value="TestGraphUtil"/>
       </Unit>
+      <Unit>
+        <Filename Value="lcltests\testbrush.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="TestBrush"/>
+      </Unit>
     </Units>
   </ProjectOptions>
   <CompilerOptions>
