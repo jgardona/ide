@@ -9,6 +9,8 @@
 
 ### Fixed
 
+- Qt6 on native Wayland: the completion list opens at the caret instead of in the middle of the
+  screen, and hint windows are shown where they were asked for.
 - Class completion (Ctrl+Shift+C) no longer adds `read` and `write` accessors to auto-properties
   marked `readonly;` or `writeonly;`. A plain `property X: T;` is still completed as before.
 - Class completion no longer fails with `expected ;, but = found` on an auto-property with an

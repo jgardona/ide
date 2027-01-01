@@ -175,6 +175,11 @@ type
     procedure Paint; override;
     procedure AppDeactivated(Sender: TObject); // Because Form.Deactivate isn't called
     procedure Deactivate; override;
+    procedure VisibleChanged; override;
+    // close the list when the user leaves it without the form losing focus,
+    // as with a popup that never had it
+    procedure UserInputElsewhere(Sender: TObject; var Msg: TLMessage);
+    procedure ApplicationDeactivated(Sender: TObject);
     procedure SelectPrec;
     procedure SelectNext;
     procedure ScrollChange(Sender: TObject);
@@ -716,6 +721,35 @@ begin
   FormStyle := fsSystemStayOnTop;
 end;
 
+procedure TSynBaseCompletionForm.VisibleChanged;
+begin
+  inherited VisibleChanged;
+  if csDestroying in ComponentState then exit;
+  Application.RemoveOnUserInputHandler(@UserInputElsewhere);
+  Application.RemoveOnDeactivateHandler(@ApplicationDeactivated);
+  if Visible then begin
+    Application.AddOnUserInputHandler(@UserInputElsewhere);
+    Application.AddOnDeactivateHandler(@ApplicationDeactivated);
+  end;
+end;
+
+procedure TSynBaseCompletionForm.UserInputElsewhere(Sender: TObject;
+  var Msg: TLMessage);
+var
+  Form: TCustomForm;
+begin
+  if not ((Msg.Msg=LM_LBUTTONDOWN) or (Msg.Msg=LM_RBUTTONDOWN) or (Msg.Msg=LM_MBUTTONDOWN))
+  or not (Sender is TControl) then exit;
+  Form:=GetParentForm(TControl(Sender));
+  if (Form<>Self) and (Form<>FHint) then
+    Deactivate;
+end;
+
+procedure TSynBaseCompletionForm.ApplicationDeactivated(Sender: TObject);
+begin
+  Deactivate;
+end;
+
 procedure TSynBaseCompletionForm.Deactivate;
 begin
   {$IFDEF VerboseFocus}
@@ -743,6 +777,7 @@ end;
 destructor TSynBaseCompletionForm.Destroy;
 begin
   UnRegisterHandlers;
+  Application.RemoveAllHandlersOfObject(Self);
   FreeAndNil(Scroll);
   FreeAndNil(SizeDrag);
   FItemList.Free;
