@@ -5377,6 +5377,13 @@ begin
     RecognisePropertyInterface;
   end;
 
+  // Unleashed auto-property with an initial value: property X: T = value;
+  if fcTokenList.FirstSolidTokenType = ttEquals then
+  begin
+    Recognise(ttEquals);
+    RecogniseConstantExpression;
+  end;
+
   RecognisePropertySpecifiers;
 
   RecognisePropertyDirectives;
@@ -6322,6 +6329,18 @@ const
   }
   PropertyDirectives = [ttDefault, ttNoDefault, ttStored, ttEnumerator];
 begin
+  // Unleashed auto-property direction: "; readonly;" or "; writeonly;"
+  // the ';' after the word tells it apart from a field of that name
+  if (fcTokenList.FirstSolidTokenType = ttSemicolon) and
+    (fcTokenList.SolidTokenType(2) in [ttReadOnly, ttWriteOnly]) and
+    (fcTokenList.SolidTokenType(3) = ttSemicolon) then
+  begin
+    Recognise(ttSemicolon);
+    PushNode(nPropertyDirective);
+    Recognise([ttReadOnly, ttWriteOnly]);
+    PopNode;
+  end;
+
   CheckEnumeratorToken(fcTokenList.FirstSolidTokenType = ttSemicolon);
   if ((fcTokenList.FirstSolidTokenType = ttSemicolon) and
     (fcTokenList.SolidTokenType(2) in PropertyDirectives)) or
