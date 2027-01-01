@@ -7742,15 +7742,13 @@ var
       and (Parts[ppParamList].StartPos<1) and AtomIsChar('=');
   end;
 
-  function IsDirectedAutoProperty: boolean;
-  // accessor-less property followed by a readonly/writeonly directive
+  function IsAutoProperty: boolean;
+  // the compiler creates the backing field of an accessor-less property
   begin
     Result:=(cmsAutoProperties in Scanner.CompilerModeSwitches)
-      and (Parts[ppReadWord].StartPos<1) and (Parts[ppWriteWord].StartPos<1)
-      and (CurPos.Flag=cafSemicolon);
-    if not Result then exit;
-    ReadNextAtom;
-    Result:=UpAtomIs('READONLY') or UpAtomIs('WRITEONLY');
+      and (CodeCompleteClassNode.Desc in [ctnClass,ctnObject,ctnRecordType])
+      and (Parts[ppParamList].StartPos<1) and (Parts[ppIndexWord].StartPos<1)
+      and (Parts[ppReadWord].StartPos<1) and (Parts[ppWriteWord].StartPos<1);
   end;
 
   procedure ResolveIndexType;
@@ -8201,11 +8199,6 @@ begin
     ReadReadSpecifier;
     ReadWriteSpecifier;
     ReadOptionalSpecifiers;
-    if IsDirectedAutoProperty then begin
-      // `property X: T; readonly;` is complete, accessors would break it
-      Result:=true;
-      exit;
-    end;
   end else begin
     if UpAtomIs('READONLY') or UpAtomIs('WRITEONLY') then
       ReadNextAtom;
@@ -8214,7 +8207,7 @@ begin
 
   // complete property
   BeautifyCodeOpts:=FSourceChangeCache.BeautifyCodeOptions;
-  if CodeCompleteClassNode.Desc <> ctnDispinterface then begin
+  if (CodeCompleteClassNode.Desc <> ctnDispinterface) and not IsAutoProperty then begin
     if Parts[ppIndex].StartPos>0 then
       ResolveIndexType;
     CompleteReadSpecifier;

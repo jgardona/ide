@@ -15,10 +15,11 @@
   declared at the call and `with var`.
 - The code formatter accepts interpolated and backtick strings, and triple-quoted strings in files
   with LF line endings.
-
 - Qt6 on native Wayland: the completion list opens at the caret instead of in the middle of the
   screen, and hint windows are shown where they were asked for.
 - Class completion (Ctrl+Shift+C) no longer adds `read` and `write` accessors to auto-properties
-  marked `readonly;` or `writeonly;`. A plain `property X: T;` is still completed as before.
+  marked `readonly;` or `writeonly;`.
+- Class completion also leaves a plain `property X: T;` unchanged in modes with
+  auto-properties. Write the accessor names to have them generated.
 - Class completion no longer fails with `expected ;, but = found` on an auto-property with an
   initializer, such as `property X: Integer = 5;`.
