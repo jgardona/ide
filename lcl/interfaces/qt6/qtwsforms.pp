@@ -491,6 +491,38 @@ var
     end;
   end;
 
+  {$IFDEF HASX11}
+  // Wayland places top-level windows itself. A window that belongs at a given
+  // spot (hint, completion list) has to be a popup of the window below it.
+  procedure AttachAsWaylandPopup;
+  var
+    AForm: TCustomForm;
+    Below: QWidgetH;
+    PopupFlags: QtWindowFlags;
+  begin
+    AForm := TCustomForm(AWinControl);
+    if (AForm.Parent <> nil) or (fsModal in AForm.FormState) or
+      (csDesigning in AForm.ComponentState) then
+      exit;
+    if Widget is TQtHintWindow then
+      PopupFlags := QtToolTip
+    else
+    if (AForm.FormStyle = fsSystemStayOnTop) and (AForm.BorderStyle = bsNone) then
+      PopupFlags := QtToolTip // a grabbing popup needs a recent input event
+    else
+      exit;
+    // a popup opened over another popup has to be its child
+    Below := QApplication_activePopupWidget();
+    if Below = nil then
+      Below := QApplication_activeWindow();
+    if (Below = nil) or (Below = Widget.Widget) then
+      exit;
+    Widget.setRealPopupParent(Below);
+    Widget.setWindowFlags(PopupFlags or QtFramelessWindowHint);
+    Widget.move(AForm.Left, AForm.Top);
+  end;
+  {$ENDIF}
+
 begin
   if not WSCheckHandleAllocated(AWinControl, 'ShowHide') then
     Exit;
@@ -653,7 +685,25 @@ begin
         ConstraintsChange(AWinControl);
   end;
 
+  {$IFDEF HASX11}
+  if AWinControl.HandleObjectShouldBeVisible and IsWayland then
+    AttachAsWaylandPopup;
+  {$ENDIF}
+
+  {$IFDEF HASX11}
+  if (not AWinControl.HandleObjectShouldBeVisible) and
+    (QWidget_keyboardGrabber() = Widget.Widget) then
+    QWidget_releaseKeyboard(Widget.Widget);
+  {$ENDIF}
   Widget.setVisible(AWinControl.HandleObjectShouldBeVisible);
+  {$IFDEF HASX11}
+  // a popup that does not grab gets no keyboard focus, so send it the keys
+  if AWinControl.HandleObjectShouldBeVisible and IsWayland and
+    (Widget.PopupParent <> nil) and not (Widget is TQtHintWindow) and
+    (TCustomForm(AWinControl).FormStyle = fsSystemStayOnTop) and
+    (TCustomForm(AWinControl).BorderStyle = bsNone) then
+    QWidget_grabKeyboard(Widget.Widget);
+  {$ENDIF}
   if not AWinControl.HandleObjectShouldBeVisible then
   begin
     // issue #41433
