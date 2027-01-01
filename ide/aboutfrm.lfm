@@ -5,7 +5,7 @@ object AboutForm: TAboutForm
   Width = 470
   ActiveControl = Notebook
   BorderIcons = [biSystemMenu, biMaximize]
-  Caption = 'About Unleashed Pascal IDE'
+  Caption = 'About Spartan'
   ClientHeight = 390
   ClientWidth = 470
   Constraints.MinHeight = 390
@@ -134,6 +134,53 @@ object AboutForm: TAboutForm
       Caption = 'About'
       ClientHeight = 312
       ClientWidth = 462
+      object CreditsLabel: TLabel
+        AnchorSideLeft.Control = AboutPage
+        AnchorSideBottom.Control = LazarusURLLabel
+        Left = 6
+        Height = 15
+        Top = 228
+        Width = 280
+        Anchors = [akLeft, akBottom]
+        BorderSpacing.Around = 6
+        Caption = 'CreditsLabel'
+        ParentColor = False
+      end
+      object LazarusURLLabel: TLabel
+        AnchorSideLeft.Control = AboutPage
+        AnchorSideBottom.Control = OfficialLabel
+        Left = 6
+        Height = 15
+        Top = 249
+        Width = 140
+        Anchors = [akLeft, akBottom]
+        BorderSpacing.Around = 6
+        Caption = 'LazarusURLLabel'
+        Font.Color = clBlue
+        ParentColor = False
+        ParentFont = False
+        OnMouseDown = URLLabelMouseDown
+        OnMouseEnter = URLLabelMouseEnter
+        OnMouseLeave = URLLabelMouseLeave
+      end
+      object UnleashedURLLabel: TLabel
+        AnchorSideLeft.Control = LazarusURLLabel
+        AnchorSideLeft.Side = asrBottom
+        AnchorSideBottom.Control = OfficialLabel
+        Left = 6
+        Height = 15
+        Top = 249
+        Width = 140
+        Anchors = [akLeft, akBottom]
+        BorderSpacing.Around = 6
+        Caption = 'UnleashedURLLabel'
+        Font.Color = clBlue
+        ParentColor = False
+        ParentFont = False
+        OnMouseDown = URLLabelMouseDown
+        OnMouseEnter = URLLabelMouseEnter
+        OnMouseLeave = URLLabelMouseLeave
+      end
       object OfficialLabel: TLabel
         AnchorSideLeft.Control = AboutPage
         AnchorSideBottom.Control = DocumentationLabel
@@ -201,9 +248,9 @@ object AboutForm: TAboutForm
         AnchorSideTop.Control = AboutPage
         AnchorSideRight.Control = AboutPage
         AnchorSideRight.Side = asrBottom
-        AnchorSideBottom.Control = OfficialLabel
+        AnchorSideBottom.Control = CreditsLabel
         Left = 6
-        Height = 258
+        Height = 216
         Top = 6
         Width = 450
         Anchors = [akTop, akLeft, akRight, akBottom]

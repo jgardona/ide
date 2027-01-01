@@ -5390,12 +5390,16 @@ msgid "About IDE"
 msgstr ""
 
 #: lazarusidestrconsts.lisaboutlazarus
-msgid "About Unleashed Pascal IDE"
+msgid "About Spartan"
 msgstr ""
 
 #: lazarusidestrconsts.lisaboutlazarusmsg
 #, object-pascal-format
-msgid "License: GPL/LGPL. See Lazarus and Free Pascal sources for license details.%sUnleashed Pascal IDE is an IDE to create graphical and console applications with the Unleashed Pascal compiler: a Pascal and Object Pascal compiler with modern language features that runs on Windows, Linux, macOS, FreeBSD and more.%sThe IDE is based on Lazarus and lets you develop programs for all of the above platforms in a Delphi-like environment. It is a RAD tool that includes a form designer.%sProject website: https://unleashedpascal.org/"
+msgid "License: GPL/LGPL. See Lazarus and Free Pascal sources for license details.%sSpartan is an IDE to create graphical and console applications with the Unleashed Pascal compiler: a Pascal and Object Pascal compiler with modern language features that runs on Windows, Linux, macOS, FreeBSD and more.%sThe IDE is based on Lazarus and lets you develop programs for all of the above platforms in a Delphi-like environment. It is a RAD tool that includes a form designer.%sProject website: https://github.com/jgardona/ide"
+msgstr ""
+
+#: lazarusidestrconsts.lisspartancredits
+msgid "Spartan is based on Lazarus and Unleashed Pascal."
 msgstr ""
 
 #: lazarusidestrconsts.lisaboutnocontributors
@@ -7712,7 +7716,7 @@ msgid "Configure Toolbar"
 msgstr ""
 
 #: lazarusidestrconsts.lisconfigurelazaruside
-msgid "Configure Unleashed Pascal IDE"
+msgid "Configure Spartan"
 msgstr ""
 
 #: lazarusidestrconsts.lisconfirm
@@ -11603,11 +11607,11 @@ msgstr ""
 
 #: lazarusidestrconsts.lislazaruseditorv
 #, object-pascal-format
-msgid "Unleashed Pascal IDE v%s"
+msgid "Spartan v%s"
 msgstr ""
 
 #: lazarusidestrconsts.lislazaruside
-msgid "Unleashed Pascal IDE"
+msgid "Spartan"
 msgstr ""
 
 #: lazarusidestrconsts.lislazarusoptionsprojectfilename
@@ -18889,12 +18893,12 @@ msgstr ""
 
 #: lazarusidestrconsts.liswelcometolazaruside
 #, object-pascal-format
-msgid "Welcome to Unleashed Pascal IDE %s"
+msgid "Welcome to Spartan %s"
 msgstr ""
 
 #: lazarusidestrconsts.liswelcometolazarusthereisalreadyaconfigurationfromve
 #, object-pascal-format
-msgid "Welcome to Unleashed Pascal IDE %s%sThere is already a configuration from version %s in%s%s"
+msgid "Welcome to Spartan %s%sThere is already a configuration from version %s in%s%s"
 msgstr ""
 
 #: lazarusidestrconsts.liswhatneedsbuilding

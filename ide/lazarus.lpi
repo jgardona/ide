@@ -25,7 +25,7 @@
       <MajorVersionNr Value="5"/>
       <MinorVersionNr Value="99"/>
       <CharSet Value="04B0"/>
-      <StringTable ProductName="Unleashed Pascal IDE"/>
+      <StringTable ProductName="Spartan"/>
     </VersionInfo>
     <BuildModes>
       <Item Name="default" Default="True"/>

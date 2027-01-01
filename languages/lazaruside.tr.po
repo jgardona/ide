@@ -5443,13 +5443,17 @@ msgid "About IDE"
 msgstr "IDE Hakkında"
 
 #: lazarusidestrconsts.lisaboutlazarus
-msgid "About Unleashed Pascal IDE"
-msgstr "Unleashed Pascal IDE Hakkında"
+msgid "About Spartan"
+msgstr "Spartan Hakkında"
 
 #: lazarusidestrconsts.lisaboutlazarusmsg
 #, object-pascal-format
-msgid "License: GPL/LGPL. See Lazarus and Free Pascal sources for license details.%sUnleashed Pascal IDE is an IDE to create graphical and console applications with the Unleashed Pascal compiler: a Pascal and Object Pascal compiler with modern language features that runs on Windows, Linux, macOS, FreeBSD and more.%sThe IDE is based on Lazarus and lets you develop programs for all of the above platforms in a Delphi-like environment. It is a RAD tool that includes a form designer.%sProject website: https://unleashedpascal.org/"
-msgstr "Lisans: GPL / LGPL. Lisans ayrıntıları için Lazarus ve Free Pascal kaynaklarına bakınız.%sUnleashed Pascal IDE, Unleashed Pascal derleyicisi ile grafiksel ve konsollu uygulamalar oluşturmak için bir IDE'dir. Unleashed Pascal, modern dil özelliklerine sahip, Windows, Linux, macOS, FreeBSD ve daha fazlası üzerinde çalışan bir Pascal ve Object Pascal derleyicisidir.%sIDE, Lazarus temel alınarak geliştirilmiştir ve yukarıdaki platformların tümü için Delphi benzeri bir ortamda program geliştirmenize izin verir. Bir form tasarımcısı içeren bir RAD aracıdır.%s"
+msgid "License: GPL/LGPL. See Lazarus and Free Pascal sources for license details.%sSpartan is an IDE to create graphical and console applications with the Unleashed Pascal compiler: a Pascal and Object Pascal compiler with modern language features that runs on Windows, Linux, macOS, FreeBSD and more.%sThe IDE is based on Lazarus and lets you develop programs for all of the above platforms in a Delphi-like environment. It is a RAD tool that includes a form designer.%sProject website: https://github.com/jgardona/ide"
+msgstr "Lisans: GPL / LGPL. Lisans ayrıntıları için Lazarus ve Free Pascal kaynaklarına bakınız.%sSpartan, Unleashed Pascal derleyicisi ile grafiksel ve konsollu uygulamalar oluşturmak için bir IDE'dir. Unleashed Pascal, modern dil özelliklerine sahip, Windows, Linux, macOS, FreeBSD ve daha fazlası üzerinde çalışan bir Pascal ve Object Pascal derleyicisidir.%sIDE, Lazarus temel alınarak geliştirilmiştir ve yukarıdaki platformların tümü için Delphi benzeri bir ortamda program geliştirmenize izin verir. Bir form tasarımcısı içeren bir RAD aracıdır.%s"
+
+#: lazarusidestrconsts.lisspartancredits
+msgid "Spartan is based on Lazarus and Unleashed Pascal."
+msgstr ""
 
 #: lazarusidestrconsts.lisaboutnocontributors
 msgid "Cannot find contributors list."
@@ -7787,8 +7791,8 @@ msgid "Configure Toolbar"
 msgstr "Araç Çubuğunu Yapılandır"
 
 #: lazarusidestrconsts.lisconfigurelazaruside
-msgid "Configure Unleashed Pascal IDE"
-msgstr "Unleashed Pascal IDE yi Yapılandır"
+msgid "Configure Spartan"
+msgstr "Spartan yi Yapılandır"
 
 #: lazarusidestrconsts.lisconfirm
 msgid "Confirm"
@@ -11741,12 +11745,12 @@ msgstr "Basedirectory olarak kullanılacak dizin."
 
 #: lazarusidestrconsts.lislazaruseditorv
 #, object-pascal-format
-msgid "Unleashed Pascal IDE v%s"
-msgstr "Unleashed Pascal IDE v%s"
+msgid "Spartan v%s"
+msgstr "Spartan v%s"
 
 #: lazarusidestrconsts.lislazaruside
-msgid "Unleashed Pascal IDE"
-msgstr "Unleashed Pascal IDE"
+msgid "Spartan"
+msgstr "Spartan"
 
 #: lazarusidestrconsts.lislazarusoptionsprojectfilename
 msgid "lazarus [options] <project-filename>"
@@ -19061,13 +19065,13 @@ msgstr "%s  Uyarı: Bu ana ünitedir, yeni ana ünite %s.pas olacaktır."
 
 #: lazarusidestrconsts.liswelcometolazaruside
 #, object-pascal-format
-msgid "Welcome to Unleashed Pascal IDE %s"
-msgstr "Unleashed Pascal IDE %s ya hoş geldiniz"
+msgid "Welcome to Spartan %s"
+msgstr "Spartan %s ya hoş geldiniz"
 
 #: lazarusidestrconsts.liswelcometolazarusthereisalreadyaconfigurationfromve
 #, object-pascal-format
-msgid "Welcome to Unleashed Pascal IDE %s%sThere is already a configuration from version %s in%s%s"
-msgstr "Unleashed Pascal IDE %s%s 'a hoş geldiniz %s%s içinde %s sürümünden bir yapılandırma zaten var"
+msgid "Welcome to Spartan %s%sThere is already a configuration from version %s in%s%s"
+msgstr "Spartan %s%s 'a hoş geldiniz %s%s içinde %s sürümünden bir yapılandırma zaten var"
 
 #: lazarusidestrconsts.liswhatneedsbuilding
 msgid "What needs building"

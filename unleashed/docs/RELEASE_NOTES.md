@@ -1,4 +1,15 @@
-# Unleashed Pascal IDE - Release Notes
+# Spartan - Release Notes
+
+## 1.1.0
+
+### Spartan
+
+- The IDE is now called Spartan. It is based on Lazarus and Unleashed Pascal, which the About
+  dialog and the README credit. Component and package names are unchanged.
+- New artwork: a Corinthian helmet on the start-up and About picture, which also shows the
+  version, and on the application and window icons.
+- The application identifies itself to the desktop as `spartan`. `build-install.sh` adds a
+  desktop entry for it; `DESKTOP=0` skips that.
 
 ## 1.0.0
 

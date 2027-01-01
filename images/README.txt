@@ -47,6 +47,14 @@ cd <lazarusdir>/images/
 
 
 
+SPARTAN ARTWORK
+---------------
+The source art in images/spartan/ (Corinthian helmet, start-up and About pictures)
+was drawn for the Spartan project and uses no third-party images. It is licensed
+as the rest of the project. The pictures and icons are generated from it with
+tools/brandimages.
+
+
 ADDING IMAGES TO LAZARUS POLICY
 -------------------------------
 Images in Lazarus can be under CC, GPL, LGPL, public domain or under the

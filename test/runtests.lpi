@@ -26,7 +26,7 @@
             <Filename Value="runtests"/>
           </Target>
           <SearchPaths>
-            <OtherUnitFiles Value="bugs;lcltests;lazutils;ideintf"/>
+            <OtherUnitFiles Value="bugs;lcltests;lazutils;ideintf;..\tools\brandimages"/>
             <UnitOutputDirectory Value="unitsconsole\$(TargetCPU)-$(TargetOS)"/>
           </SearchPaths>
           <Conditionals Value="if defined(EnableCTRange) then
@@ -183,7 +183,7 @@
       <Filename Value="runtests"/>
     </Target>
     <SearchPaths>
-      <OtherUnitFiles Value="bugs;lcltests;lazutils;ideintf"/>
+      <OtherUnitFiles Value="bugs;lcltests;lazutils;ideintf;..\tools\brandimages"/>
       <UnitOutputDirectory Value="units\$(TargetCPU)-$(TargetOS)"/>
     </SearchPaths>
     <Conditionals Value="if defined(EnableCTRange) then

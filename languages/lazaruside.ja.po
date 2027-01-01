@@ -5587,14 +5587,18 @@ msgid "About IDE"
 msgstr "IDEについて"
 
 #: lazarusidestrconsts.lisaboutlazarus
-msgid "About Unleashed Pascal IDE"
-msgstr "Unleashed Pascal IDEについて"
+msgid "About Spartan"
+msgstr "Spartanについて"
 
 #: lazarusidestrconsts.lisaboutlazarusmsg
 #, object-pascal-format, fuzzy
 #| msgid "License: GPL/LGPL. See Lazarus and Free Pascal sources for license details.%sLazarus is an IDE to create graphical and console applications with Free Pascal. Free Pascal is Pascal and Object Pascal compiler that runs on Windows, Linux, Mac OS X, FreeBSD and more.%sLazarus is the missing part of the puzzle that will allow you to develop programs for all of the above platforms in a Delphi like environment. The IDE is a RAD tool that includes a form designer.%sAs Lazarus is growing we need more developers."
-msgid "License: GPL/LGPL. See Lazarus and Free Pascal sources for license details.%sUnleashed Pascal IDE is an IDE to create graphical and console applications with the Unleashed Pascal compiler: a Pascal and Object Pascal compiler with modern language features that runs on Windows, Linux, macOS, FreeBSD and more.%sThe IDE is based on Lazarus and lets you develop programs for all of the above platforms in a Delphi-like environment. It is a RAD tool that includes a form designer.%sProject website: https://unleashedpascal.org/"
-msgstr "ライセンス：GPL/LGPL。ライセンスの詳細は Lazarus および Free Pascal のソースをご覧ください。%sUnleashed Pascal IDE は、Unleashed Pascal コンパイラでグラフィカルなアプリケーションやコンソールアプリケーションを作成する統合開発環境 (IDE) です。Unleashed Pascal は最新の言語機能を備えた Pascal および Object Pascal コンパイラで、Windows, Linux, macOS, FreeBSD などで実行できます。%sこの IDE は Lazarus をベースとしており、上記のプラットフォームにおいて Delphi のような環境でプログラムを開発できます。フォームデザイナを含む RAD ツールです。%s"
+msgid "License: GPL/LGPL. See Lazarus and Free Pascal sources for license details.%sSpartan is an IDE to create graphical and console applications with the Unleashed Pascal compiler: a Pascal and Object Pascal compiler with modern language features that runs on Windows, Linux, macOS, FreeBSD and more.%sThe IDE is based on Lazarus and lets you develop programs for all of the above platforms in a Delphi-like environment. It is a RAD tool that includes a form designer.%sProject website: https://github.com/jgardona/ide"
+msgstr "ライセンス：GPL/LGPL。ライセンスの詳細は Lazarus および Free Pascal のソースをご覧ください。%sSpartan は、Unleashed Pascal コンパイラでグラフィカルなアプリケーションやコンソールアプリケーションを作成する統合開発環境 (IDE) です。Unleashed Pascal は最新の言語機能を備えた Pascal および Object Pascal コンパイラで、Windows, Linux, macOS, FreeBSD などで実行できます。%sこの IDE は Lazarus をベースとしており、上記のプラットフォームにおいて Delphi のような環境でプログラムを開発できます。フォームデザイナを含む RAD ツールです。%s"
+
+#: lazarusidestrconsts.lisspartancredits
+msgid "Spartan is based on Lazarus and Unleashed Pascal."
+msgstr ""
 
 #: lazarusidestrconsts.lisaboutnocontributors
 msgid "Cannot find contributors list."
@@ -7960,8 +7964,8 @@ msgid "Configure Toolbar"
 msgstr "ツールバーを設定"
 
 #: lazarusidestrconsts.lisconfigurelazaruside
-msgid "Configure Unleashed Pascal IDE"
-msgstr "Unleashed Pascal IDEを設定"
+msgid "Configure Spartan"
+msgstr "Spartanを設定"
 
 #: lazarusidestrconsts.lisconfirm
 msgid "Confirm"
@@ -11956,12 +11960,12 @@ msgstr "基底ディレクトリとして扱われるディレクトリ"
 
 #: lazarusidestrconsts.lislazaruseditorv
 #, object-pascal-format
-msgid "Unleashed Pascal IDE v%s"
-msgstr "Unleashed Pascal IDE v%s"
+msgid "Spartan v%s"
+msgstr "Spartan v%s"
 
 #: lazarusidestrconsts.lislazaruside
-msgid "Unleashed Pascal IDE"
-msgstr "Unleashed Pascal IDE"
+msgid "Spartan"
+msgstr "Spartan"
 
 #: lazarusidestrconsts.lislazarusoptionsprojectfilename
 msgid "lazarus [options] <project-filename>"
@@ -19454,13 +19458,13 @@ msgstr "%s警告：これはメインユニットです。新しいメインユ�
 
 #: lazarusidestrconsts.liswelcometolazaruside
 #, object-pascal-format
-msgid "Welcome to Unleashed Pascal IDE %s"
-msgstr "Unleashed Pascal IDEへようこそ %s"
+msgid "Welcome to Spartan %s"
+msgstr "Spartanへようこそ %s"
 
 #: lazarusidestrconsts.liswelcometolazarusthereisalreadyaconfigurationfromve
 #, object-pascal-format
-msgid "Welcome to Unleashed Pascal IDE %s%sThere is already a configuration from version %s in%s%s"
-msgstr "Unleashed Pascal IDE へようこそ %s%s以下の場所にバージョン %s の設定が既に存在します。%s%s"
+msgid "Welcome to Spartan %s%sThere is already a configuration from version %s in%s%s"
+msgstr "Spartan へようこそ %s%s以下の場所にバージョン %s の設定が既に存在します。%s%s"
 
 #: lazarusidestrconsts.liswhatneedsbuilding
 msgid "What needs building"

@@ -1,4 +1,4 @@
-# Unleashed Pascal IDE - Documentation
+# Spartan - Documentation
 
 This is the index of what the IDE adds on top of stock Lazarus. The editor changes are listed first, then the IDE packages, then the component library for applications. The component library has a page per component under [components/](components/README.md).
 
@@ -9,7 +9,7 @@ The IDE is built for the [Unleashed Pascal](https://github.com/unleashedpascal/c
 - **Highlighting** of `match`, `defer`, `autofree`, `async` / `await`, `lock`, contextual `step`, the flexible array `count`, inline `var x := ...` declarations, `^T` pointers in inline declarations, interpolated and multiline strings, and the rest of the mode's keywords.
 - **Codetools** parse inline variables, `autofree`, `with var` bindings, multiline strings, statement expressions, anonymous tuples and scoped cleanup. Code completion works on all of them.
 - **New projects and units** start in `{$mode unleashed}`. A form unit inherits the mode from its package.
-- **Branding** that tells the two IDEs apart: the splash, the About dialog and the window title say Unleashed Pascal IDE, so a stock Lazarus can live next to it.
+- **Branding** that tells the two IDEs apart: the splash, the About dialog and the window title say Spartan, so a stock Lazarus can live next to it.
 
 ## IDE packages
 

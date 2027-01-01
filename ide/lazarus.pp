@@ -56,6 +56,9 @@ uses
   {$IFDEF LCLCocoa}
   CocoaConfig,
   {$ENDIF}
+  {$IFDEF LCLQt6}
+  qt6,
+  {$ENDIF}
   {$IFDEF LCLGtk3}
   LazGLib2, LazGdk3, Gtk3Startup,
   {$ENDIF}
@@ -99,6 +102,22 @@ uses
 {$R lazarus.res}
 {$R ../images/laz_images.res}
 
+{$IFDEF LCLQt6}
+// the window manager finds the .desktop entry, and with it the icon, by this
+// id; the default "lazarus" also matches a stock Lazarus
+procedure SetDesktopAppId(const AId: WideString);
+var
+  Value: QVariantH;
+begin
+  Value:=QVariant_Create(PWideString(@AId));
+  try
+    QObject_setProperty(QObjectH(QCoreApplication_instance), 'desktopFileName', Value);
+  finally
+    QVariant_Destroy(Value);
+  end;
+end;
+{$ENDIF}
+
 begin
   Max_Frame_Dump:=32; // the default 8 is not enough
 
@@ -121,7 +140,10 @@ begin
   {$IFDEF EnableWriteLazRev}
   writeln('[20180608074905] lazarus.pp ide/revision.inc: ',LazarusRevisionStr);
   {$ENDIF}
-  Application.Title:='Lazarus';
+  {$IFDEF LCLQt6}
+  SetDesktopAppId('spartan');
+  {$ENDIF}
+  Application.Title:='Spartan';
   Application.Scaled:=True;
   OnGetApplicationName:=@GetLazarusApplicationName;
 
@@ -149,8 +171,8 @@ begin
   // the window manager names the application and finds its .desktop entry by
   // the window class; the stock "lazarus" class matches any Lazarus installed
   // before. Gdk reads both when it realizes the first window
-  g_set_prgname('unleashed-pascal-ide');
-  gdk_set_program_class('Unleashed Pascal IDE');
+  g_set_prgname('spartan');
+  gdk_set_program_class('Spartan');
   useClassicScrollBars;
   {$ENDIF}
 

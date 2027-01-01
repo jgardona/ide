@@ -111,6 +111,9 @@ type
 
   TAboutForm = class(TForm)
     CloseButton: TBitBtn;
+    CreditsLabel: TLabel;
+    LazarusURLLabel: TLabel;
+    UnleashedURLLabel: TLabel;
     BuildDateLabel: TBoxedLabel;
     AboutMemo: TMEMO;
     CopyToClipboardButton: TSpeedButton;
@@ -208,7 +211,10 @@ begin
     Format(lisAboutLazarusMsg,[DoubleLineEnding,DoubleLineEnding,DoubleLineEnding]);
 
   OfficialLabel.Caption := lisAboutOfficial;
-  OfficialURLLabel.Caption := 'https://www.lazarus-ide.org';
+  OfficialURLLabel.Caption := 'https://github.com/jgardona/ide';
+  CreditsLabel.Caption := lisSpartanCredits;
+  LazarusURLLabel.Caption := 'https://www.lazarus-ide.org';
+  UnleashedURLLabel.Caption := 'https://unleashedpascal.org';
   DocumentationLabel.Caption := lisAboutDocumentation;
   DocumentationURLLabel.Caption := 'https://wiki.freepascal.org';
 
@@ -240,7 +246,7 @@ end;
 
 procedure TAboutForm.miVerToClipboardClick(Sender: TObject);
 begin
-  Clipboard.AsText := 'Unleashed Pascal IDE ' + UnleashedVersionStr +
+  Clipboard.AsText := 'Spartan ' + UnleashedVersionStr +
     ' (Lazarus ' + LazarusVersionStr + ', rev ' + LazarusRevisionStr + ')' +
     ' compiler ' + {$I %FPCVERSION%} + ' ' + PlatformLabel.Caption;
 end;

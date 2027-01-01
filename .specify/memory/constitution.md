@@ -1,17 +1,17 @@
 <!--
 Sync Impact Report
 ==================
-Version change: 1.0.0 → 1.1.0
-Reason: the project version was never advanced, because no first number and no place to record
-it had been chosen.
+Version change: 1.1.0 → 1.2.0
+Reason: the project is renamed to Spartan, and its start-up and About pictures show the project
+version, so they have to be generated again with every version.
 Modified principles:
-  VI. Semantic Versioning (version file, first version, when and how to raise it)
-Modified sections: Development Workflow and Quality Gates (gate 4)
-Templates: none needs a change; CLAUDE.md added so that the bug commands follow this file.
+  VI. Semantic Versioning (the versioned pictures)
+Modified sections: title; Development Workflow and Quality Gates (gate 5 added)
+Templates: none needs a change; CLAUDE.md names the generator command.
 Follow-up TODOs: none
 -->
 
-# Unleashed Pascal IDE Constitution
+# Spartan Constitution
 
 ## Core Principles
 
@@ -80,6 +80,10 @@ Rationale: consistent code is easier to review, and unrelated reformatting cause
   change raises MAJOR instead. Numbers to the right of the raised one return to zero.
 - The change that does the work MUST also raise the version and record its release note under
   the new number. If another branch took that number first, the next free one is used at merge.
+- The start-up and About pictures show the project version. Every implemented spec and fixed bug
+  MUST generate them again with `tools/brandimages`, in the same change that raises the version.
+  The artwork stays the same and only the number changes. The application icon carries no number.
+  After a merge conflict in the pictures, they are generated again from the version kept.
 - The project version is distinct from the upstream Lazarus version in
   `ide/packages/ideconfig/version.inc`, which MUST NOT be changed for this purpose.
 
@@ -111,6 +115,7 @@ A change is complete only when all of these hold:
 2. The affected packages and the IDE build with the Unleashed Pascal compiler.
 3. Naming, formatting and compiler mode follow Principles IV and V.
 4. Documentation, release notes and the project version are updated.
+5. The pictures show the project version: `brandimages --check` and `TTestBrandImages` pass.
 
 ## Governance
 
@@ -121,4 +126,4 @@ A change is complete only when all of these hold:
 - Every plan and code review MUST check compliance. A deviation MUST be justified in writing in
   the plan or pull request.
 
-**Version**: 1.1.0 | **Ratified**: 2027-01-01 | **Last Amended**: 2027-01-01
+**Version**: 1.2.0 | **Ratified**: 2027-01-01 | **Last Amended**: 2027-01-01

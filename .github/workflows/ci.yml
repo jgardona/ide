@@ -86,7 +86,7 @@ jobs:
         run: |
           ts=$(TZ=Europe/Berlin date +"%Y-%m-%d %H:%M:%S CEST")
           {
-            echo "Unleashed Pascal IDE nightly build"
+            echo "Spartan nightly build"
             echo
             echo "Generated from commit: $GITHUB_SHA"
             echo "Build time: $ts"
@@ -100,7 +100,7 @@ jobs:
           gh release create nightly \
             --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" \
-            --title "Unleashed Pascal IDE nightly" \
+            --title "Spartan nightly" \
             --notes-file release-body.txt \
             --prerelease \
             windows-bundle.zip \

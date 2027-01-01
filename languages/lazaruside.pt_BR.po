@@ -5488,13 +5488,17 @@ msgid "About IDE"
 msgstr "Sobre IDE"
 
 #: lazarusidestrconsts.lisaboutlazarus
-msgid "About Unleashed Pascal IDE"
-msgstr "Sobre o Unleashed Pascal IDE"
+msgid "About Spartan"
+msgstr "Sobre o Spartan"
 
 #: lazarusidestrconsts.lisaboutlazarusmsg
 #, object-pascal-format
-msgid "License: GPL/LGPL. See Lazarus and Free Pascal sources for license details.%sUnleashed Pascal IDE is an IDE to create graphical and console applications with the Unleashed Pascal compiler: a Pascal and Object Pascal compiler with modern language features that runs on Windows, Linux, macOS, FreeBSD and more.%sThe IDE is based on Lazarus and lets you develop programs for all of the above platforms in a Delphi-like environment. It is a RAD tool that includes a form designer.%sProject website: https://unleashedpascal.org/"
-msgstr "Licença: GPL/LGPL. Veja os fontes Lazarus e Free Pascal para detalhes da licença.%sO Unleashed Pascal IDE é uma IDE para criar aplicações gráficas e console com o compilador Unleashed Pascal: um compilador Pascal e Object Pascal com recursos de linguagem modernos que roda em Windows, Linux, macOS, FreeBSD e mais.%sA IDE é baseada no Lazarus e permite a você desenvolver programas para todas as plataformas citadas em um ambiente semelhante ao Delphi. É uma ferramenta RAD que inclui um editor de formulários.%s"
+msgid "License: GPL/LGPL. See Lazarus and Free Pascal sources for license details.%sSpartan is an IDE to create graphical and console applications with the Unleashed Pascal compiler: a Pascal and Object Pascal compiler with modern language features that runs on Windows, Linux, macOS, FreeBSD and more.%sThe IDE is based on Lazarus and lets you develop programs for all of the above platforms in a Delphi-like environment. It is a RAD tool that includes a form designer.%sProject website: https://github.com/jgardona/ide"
+msgstr "Licença: GPL/LGPL. Veja os fontes Lazarus e Free Pascal para detalhes da licença.%sO Spartan é uma IDE para criar aplicações gráficas e console com o compilador Unleashed Pascal: um compilador Pascal e Object Pascal com recursos de linguagem modernos que roda em Windows, Linux, macOS, FreeBSD e mais.%sA IDE é baseada no Lazarus e permite a você desenvolver programas para todas as plataformas citadas em um ambiente semelhante ao Delphi. É uma ferramenta RAD que inclui um editor de formulários.%s"
+
+#: lazarusidestrconsts.lisspartancredits
+msgid "Spartan is based on Lazarus and Unleashed Pascal."
+msgstr ""
 
 #: lazarusidestrconsts.lisaboutnocontributors
 msgid "Cannot find contributors list."
@@ -7876,8 +7880,8 @@ msgid "Configure Toolbar"
 msgstr "Configurar barra de ferramentas"
 
 #: lazarusidestrconsts.lisconfigurelazaruside
-msgid "Configure Unleashed Pascal IDE"
-msgstr "Configurar o Unleashed Pascal IDE"
+msgid "Configure Spartan"
+msgstr "Configurar o Spartan"
 
 #: lazarusidestrconsts.lisconfirm
 msgid "Confirm"
@@ -11873,12 +11877,12 @@ msgstr "diretório para ser usado como diretório base"
 
 #: lazarusidestrconsts.lislazaruseditorv
 #, object-pascal-format
-msgid "Unleashed Pascal IDE v%s"
-msgstr "Unleashed Pascal IDE v%s"
+msgid "Spartan v%s"
+msgstr "Spartan v%s"
 
 #: lazarusidestrconsts.lislazaruside
-msgid "Unleashed Pascal IDE"
-msgstr "Unleashed Pascal IDE"
+msgid "Spartan"
+msgstr "Spartan"
 
 #: lazarusidestrconsts.lislazarusoptionsprojectfilename
 msgid "lazarus [options] <project-filename>"
@@ -19290,13 +19294,13 @@ msgstr "%sAviso: Esta é a unidade principal. A nova unidade principal será %s.
 
 #: lazarusidestrconsts.liswelcometolazaruside
 #, object-pascal-format
-msgid "Welcome to Unleashed Pascal IDE %s"
-msgstr "Bem-Vindo ao Unleashed Pascal IDE %s"
+msgid "Welcome to Spartan %s"
+msgstr "Bem-Vindo ao Spartan %s"
 
 #: lazarusidestrconsts.liswelcometolazarusthereisalreadyaconfigurationfromve
 #, object-pascal-format
-msgid "Welcome to Unleashed Pascal IDE %s%sThere is already a configuration from version %s in%s%s"
-msgstr "Bem-vindo ao Unleashed Pascal IDE %s%sJá existe uma configuração da versão %s em%s%s"
+msgid "Welcome to Spartan %s%sThere is already a configuration from version %s in%s%s"
+msgstr "Bem-vindo ao Spartan %s%sJá existe uma configuração da versão %s em%s%s"
 
 #: lazarusidestrconsts.liswhatneedsbuilding
 msgid "What needs building"

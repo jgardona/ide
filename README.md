@@ -1,8 +1,8 @@
-# Unleashed Pascal IDE
+# Spartan
 
-<p align="center"><img src="images/splash_logo.png" width="300" alt="Unleashed Pascal IDE"></p>
+<p align="center"><img src="images/splash_logo.png" width="300" alt="Spartan"></p>
 
-**Unleashed Pascal IDE** is a community-driven fork of **Lazarus IDE** built for the [Unleashed Pascal](https://github.com/unleashedpascal/compiler) compiler. Stock Lazarus has no idea about Unleashed mode: it underlines `match`, `defer`, contextual `step`, inline `var x := ...` and the rest as syntax errors, and code completion stops the moment you cross into anything the mode adds. This fork makes the IDE understand the language as it actually compiles.
+**Spartan** is a Pascal IDE based on [**Lazarus**](https://www.lazarus-ide.org) and on the [**Unleashed Pascal IDE**](https://github.com/unleashedpascal/ide), which forked Lazarus for the [Unleashed Pascal](https://github.com/unleashedpascal/compiler) compiler. Stock Lazarus has no idea about Unleashed mode: it underlines `match`, `defer`, contextual `step`, inline `var x := ...` and the rest as syntax errors, and code completion stops the moment you cross into anything the mode adds. Spartan understands the language as it actually compiles. Most of what follows is the work of those two projects; thank you to everyone who made them.
 
 On top of the language support it ships a themed, single-window IDE and a library of ninety-seven components for LCL applications, all documented in [unleashed/docs/](unleashed/docs/README.md).
 
@@ -40,7 +40,7 @@ On top of the language support it ships a themed, single-window IDE and a librar
 - Build Lazarus swaps in the built executable without a restart.
 - A relocatable installation: the configuration lives in a `config_lazarus` directory beside the IDE, and a moved or copied installation is picked up on the next start.
 - The release packages are the installer set; `lazbuild --add-release-packages` installs them.
-- The splash, the About dialog and the window title say Unleashed Pascal IDE, so a stock Lazarus and this one can sit side by side without confusion.
+- The splash, the About dialog and the window title say Spartan, so a stock Lazarus and this one can sit side by side without confusion.
 
 ## IDE packages
 
@@ -74,7 +74,7 @@ Each component has its own page with the properties, the events, the runtime met
 
 ## Installation
 
-Unleashed Pascal IDE only builds against the [Unleashed Pascal](https://github.com/unleashedpascal/compiler) compiler - install both together. The full procedure is in the [**Unleashed Pascal README**](https://github.com/unleashedpascal/compiler#installation).
+Spartan only builds against the [Unleashed Pascal](https://github.com/unleashedpascal/compiler) compiler - install both together. The full procedure is in the [**Unleashed Pascal README**](https://github.com/unleashedpascal/compiler#installation).
 
 ## Building from source on Linux
 
@@ -108,7 +108,7 @@ PREFIX="$HOME/Bin/pascal-qt6"
 WS=qt6
 FPC="$PREFIX/fpc/bin/fpc"
 
-git clone https://github.com/unleashedpascal/ide "$PREFIX/lazarus"
+git clone https://github.com/jgardona/ide "$PREFIX/lazarus"
 cd "$PREFIX/lazarus"
 
 # lazbuild, startlazarus and a minimal IDE
@@ -139,16 +139,17 @@ On the first start, check these paths in the setup dialog, above all if a system
 | Compiler | `$PREFIX/fpc/bin/fpc` |
 | FPC sources | `$PREFIX/fpcsrc` |
 
-To add a menu entry, save this as `~/.local/share/applications/unleashed-ide-qt6.desktop`, with your own full path:
+To add a menu entry, save this as `~/.local/share/applications/spartan.desktop`, with your own full path (`./build-install.sh` does this for you):
 
 ```ini
 [Desktop Entry]
 Type=Application
-Name=Unleashed Pascal IDE (Qt6)
+Name=Spartan
 Exec=/home/you/Bin/pascal-qt6/lazarus/lazarus
 Icon=/home/you/Bin/pascal-qt6/lazarus/images/ide_icon48x48.png
 Terminal=false
 Categories=Development;IDE;
+StartupWMClass=spartan
 ```
 
 ### Updating
@@ -162,5 +163,7 @@ Then run the build commands of step 2 again, without `git clone`.
 
 ## Links
 
-- Project website: https://unleashedpascal.org/
+- Project website: https://github.com/jgardona/ide
+- Lazarus: https://www.lazarus-ide.org
+- Unleashed Pascal: https://unleashedpascal.org
 - Compiler repository: https://github.com/unleashedpascal/compiler

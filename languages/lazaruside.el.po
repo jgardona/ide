@@ -5417,6 +5417,10 @@ msgstr "Σχετικά με το Lazarus"
 msgid "License: GPL/LGPL. See Lazarus and Free Pascal sources for license details.%sLazarus is an IDE to create graphical and console applications with Free Pascal. Free Pascal is a Pascal and Object Pascal compiler that runs on Windows, Linux, macOS, FreeBSD and more.%sLazarus is the missing part of the puzzle that will allow you to develop programs for all of the above platforms in a Delphi-like environment. The IDE is a RAD tool that includes a form designer.%sAs Lazarus is growing, we need more developers."
 msgstr "Άδεια χρήσης: GPL/LGPL. Για λεπτομέρειες σχετικά με την άδεια, δείτε τον πηγαίο κώδικα των Lazarus και Free Pascal.%sΤο Lazarus είναι IDE για τη δημιουργία γραφικών εφαρμογών και εφαρμογών κονσόλας με το Free Pascal. Το Free Pascal είναι μεταγλωττιστής Pascal και Object Pascal που εκτελείται σε Windows, Linux, macOS, FreeBSD και άλλες πλατφόρμες.%sΤο Lazarus συμπληρώνει το κομμάτι του παζλ που έλειπε και σας επιτρέπει να αναπτύσσετε προγράμματα σε όλες τις παραπάνω πλατφόρμες, σε περιβάλλον παρόμοιο με το Delphi. Το IDE είναι εργαλείο RAD που περιλαμβάνει σχεδιαστή φορμών.%sΚαθώς το Lazarus εξελίσσεται, χρειαζόμαστε περισσότερους προγραμματιστές."
 
+#: lazarusidestrconsts.lisspartancredits
+msgid "Spartan is based on Lazarus and Unleashed Pascal."
+msgstr ""
+
 #: lazarusidestrconsts.lisaboutnocontributors
 msgid "Cannot find contributors list."
 msgstr "Δεν είναι δυνατή η εύρεση της λίστας συντελεστών."

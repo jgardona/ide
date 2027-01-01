@@ -867,7 +867,7 @@ resourcestring
     +'%sThe Free Pascal compiler does not search for all cases.'
     +' It is recommended to use lowercase filename.'
     +'%sRename file lowercase?';
-  lisLazarusEditorV = 'Unleashed Pascal IDE v%s';
+  lisLazarusEditorV = 'Spartan v%s';
   liscompiling = '%s (compiling ...)';
   lisdebugging = '%s (debugging ...)';
   lisRunning = '%s (running ...)';
@@ -1051,7 +1051,7 @@ resourcestring
   lisProjectSessionChanged = 'Project session changed';
   lisSaveSessionChangesToProject = 'Save session changes to project %s?';
 
-  lisAboutLazarus = 'About Unleashed Pascal IDE';
+  lisAboutLazarus = 'About Spartan';
   lisVersion = 'Version';
   lisVerToClipboard = 'Copy version information to clipboard';
   lisBuildDate = 'Build date';
@@ -1077,7 +1077,7 @@ resourcestring
   lisAboutLazarusMsg =
        'License: GPL/LGPL. See Lazarus and Free Pascal sources for license details.'
       +'%s'
-      +'Unleashed Pascal IDE is an IDE to create graphical and console '
+      +'Spartan is an IDE to create graphical and console '
       +'applications with the Unleashed Pascal compiler: a Pascal and '
       +'Object Pascal compiler with modern language features that runs '
       +'on Windows, Linux, macOS, FreeBSD and more.'
@@ -1086,7 +1086,8 @@ resourcestring
       +'all of the above platforms in a Delphi-like environment. It is '
       +'a RAD tool that includes a form designer.'
       +'%s'
-      +'Project website: https://unleashedpascal.org/';
+      +'Project website: https://github.com/jgardona/ide';
+  lisSpartanCredits = 'Spartan is based on Lazarus and Unleashed Pascal.';
   lisAboutNoContributors = 'Cannot find contributors list.';
   lisUnitNameAlreadyExistsCap = 'Unitname already in project';
   lisTheUnitAlreadyExists = 'The unit "%s" already exists.';
@@ -5885,8 +5886,8 @@ resourcestring
   lisTheMakeExecutableTypicallyHasTheName = 'The "make" executable typically '
     +'has the name "%s". It is needed for building the IDE. Please give the full file path.';
   lisFPCSources = 'FPC sources';
-  lisConfigureLazarusIDE = 'Configure Unleashed Pascal IDE';
-  lisWelcomeToLazarusIDE = 'Welcome to Unleashed Pascal IDE %s';
+  lisConfigureLazarusIDE = 'Configure Spartan';
+  lisWelcomeToLazarusIDE = 'Welcome to Spartan %s';
   lisStartIDE = 'Start IDE';
 
 
@@ -5936,7 +5937,7 @@ resourcestring
 
   lisUIClearIncludedByReference = 'Clear include cache';
   lisChangeParent = 'Change Parent';
-  lisLazarusIDE = 'Unleashed Pascal IDE';
+  lisLazarusIDE = 'Spartan';
   lisProject = 'Project %s';
   lisWhatNeedsBuilding = 'What needs building';
   lisTarget = 'Target:';
