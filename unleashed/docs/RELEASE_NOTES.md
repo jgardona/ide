@@ -1,0 +1,15 @@
+# Unleashed Pascal IDE - Release Notes
+
+## Unreleased
+
+### Documentation
+
+- The README explains how to build and install the IDE from source on Linux, with Qt6 or GTK3.
+- `build-install.sh` builds the working tree and installs it into a self-contained folder.
+
+### Fixed
+
+- Class completion (Ctrl+Shift+C) no longer adds `read` and `write` accessors to auto-properties
+  marked `readonly;` or `writeonly;`. A plain `property X: T;` is still completed as before.
+- Class completion no longer fails with `expected ;, but = found` on an auto-property with an
+  initializer, such as `property X: Integer = 5;`.

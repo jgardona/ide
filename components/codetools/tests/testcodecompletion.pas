@@ -30,6 +30,7 @@ type
   private
     procedure Test(Title: string; Src: array of string; Line, Col: integer;
       Expected: array of string);
+    procedure TestAutoPropertyUnchanged(Title, Declaration: string);
   published
     // class completion: add missing method body
     procedure TestCompleteMethodBody_GenericObjFPC;
@@ -61,6 +62,11 @@ type
     procedure TestCompleteProperty_GenericObjFPC;
     procedure TestCompleteProperty_GenericDelphi;
     procedure TestCompleteProperty_Pointer;
+    procedure TestCompleteProperty_AutoReadOnly;
+    procedure TestCompleteProperty_AutoWriteOnly;
+    procedure TestCompleteProperty_AutoInitializer;
+    procedure TestCompleteProperty_AutoInitializerReadOnly;
+    procedure TestCompleteProperty_AutoNextToClassic;
     // class completion: insert first method body between other classes
     procedure TestCompleteClass_Unit_NewClass;
     procedure TestCompleteClass_Unit_NewClass_BehindOldClass;
@@ -1923,6 +1929,88 @@ begin
     '  p: PInteger;',
     'begin',
     '  p := t.MyInt[1];',
+    'end.']);
+end;
+
+procedure TTestCodeCompletion.TestAutoPropertyUnchanged(Title,
+  Declaration: string);
+var
+  Src: array of string;
+begin
+  // the leading comment keeps class completion from adding its own class comment
+  Src:=['unit test1;',
+    '{$mode unleashed}',
+    'interface',
+    'type',
+    '  { TBird }',
+    '  TBird = class',
+    '    '+Declaration,
+    '  end;',
+    'implementation',
+    'end.'];
+  Test(Title,Src,7,1,Src);
+end;
+
+procedure TTestCodeCompletion.TestCompleteProperty_AutoReadOnly;
+begin
+  TestAutoPropertyUnchanged('TestCompleteProperty_AutoReadOnly',
+    'property Tag: string; readonly;');
+end;
+
+procedure TTestCodeCompletion.TestCompleteProperty_AutoWriteOnly;
+begin
+  TestAutoPropertyUnchanged('TestCompleteProperty_AutoWriteOnly',
+    'property Tag: string; writeonly;');
+end;
+
+procedure TTestCodeCompletion.TestCompleteProperty_AutoInitializer;
+begin
+  TestAutoPropertyUnchanged('TestCompleteProperty_AutoInitializer',
+    'property Count: integer = 5;');
+end;
+
+procedure TTestCodeCompletion.TestCompleteProperty_AutoInitializerReadOnly;
+begin
+  TestAutoPropertyUnchanged('TestCompleteProperty_AutoInitializerReadOnly',
+    'property Count: integer = 5; readonly;');
+end;
+
+procedure TTestCodeCompletion.TestCompleteProperty_AutoNextToClassic;
+begin
+  Test('TestCompleteProperty_AutoNextToClassic',
+    ['unit test1;',
+    '{$mode unleashed}',
+    'interface',
+    'type',
+    '  TBird = class',
+    '  public',
+    '    property Tag: string; readonly;',
+    '    property Wing: string;',
+    '  end;',
+    'implementation',
+    'end.'],
+    8,1,
+    ['unit test1;',
+    '{$mode unleashed}',
+    'interface',
+    'type',
+    '',
+    '  { TBird }',
+    '',
+    '  TBird = class',
+    '  private',
+    '    fWing: string;',
+    '    procedure SetWing(AValue: string);',
+    '  public',
+    '    property Tag: string; readonly;',
+    '    property Wing: string read fWing write SetWing;',
+    '  end;',
+    'implementation',
+    'procedure TBird.SetWing(AValue: string);',
+    'begin',
+    '  if fWing=AValue then Exit;',
+    '  fWing:=AValue;',
+    'end;',
     'end.']);
 end;
 

@@ -75,6 +75,90 @@ Each component has its own page with the properties, the events, the runtime met
 
 Unleashed Pascal IDE only builds against the [Unleashed Pascal](https://github.com/unleashedpascal/compiler) compiler - install both together. The full procedure is in the [**Unleashed Pascal README**](https://github.com/unleashedpascal/compiler#installation).
 
+## Building from source on Linux
+
+The commands below build the IDE into a self-contained folder, with its own configuration, that does not touch a system-wide Lazarus. The folder looks like this:
+
+```
+$PREFIX/
+  fpc/              Unleashed Pascal compiler
+  fpcsrc/           compiler sources, used by code completion
+  lazarus/          this repository, built in place
+  config_lazarus/   IDE configuration
+```
+
+### 1. Requirements
+
+- The [Unleashed Pascal](https://github.com/unleashedpascal/compiler) compiler in `$PREFIX/fpc` and its sources in `$PREFIX/fpcsrc`. The [compiler README](https://github.com/unleashedpascal/compiler#installation) describes how to install them.
+- `git`, `make`, `gcc` and `binutils`.
+- The development package of the widgetset you build for:
+
+| Widgetset | Fedora | Debian, Ubuntu |
+|---|---|---|
+| Qt6 | `qt6pas-devel` | `libqt6pas-dev` |
+| GTK3 | `gtk3-devel` | `libgtk-3-dev` |
+
+### 2. Build
+
+Use a path without spaces. Set `WS` to `qt6` or `gtk3`.
+
+```sh
+PREFIX="$HOME/Bin/pascal-qt6"
+WS=qt6
+FPC="$PREFIX/fpc/bin/fpc"
+
+git clone https://github.com/unleashedpascal/ide "$PREFIX/lazarus"
+cd "$PREFIX/lazarus"
+
+# lazbuild, startlazarus and a minimal IDE
+make all PP="$FPC" LCL_PLATFORM=$WS
+
+# register the release packages, then rebuild the IDE with them
+LAZBUILD="./lazbuild --pcp=$PREFIX/config_lazarus --lazarusdir=$PREFIX/lazarus --compiler=$FPC --ws=$WS"
+$LAZBUILD --add-release-packages
+$LAZBUILD --build-ide=
+
+# make this copy always use its own configuration
+echo "--pcp=$PREFIX/config_lazarus" > lazarus.cfg
+```
+
+`./build-install.sh` does the same from an existing checkout, including uncommitted changes. It installs into `~/Bin/pascal` with Qt6 unless `BASE` or `WS` say otherwise.
+
+### 3. Start
+
+```sh
+"$PREFIX/lazarus/lazarus"
+```
+
+On the first start, check these paths in the setup dialog, above all if a system-wide Lazarus or Free Pascal is installed:
+
+| Setting | Value |
+|---|---|
+| Lazarus directory | `$PREFIX/lazarus` |
+| Compiler | `$PREFIX/fpc/bin/fpc` |
+| FPC sources | `$PREFIX/fpcsrc` |
+
+To add a menu entry, save this as `~/.local/share/applications/unleashed-ide-qt6.desktop`, with your own full path:
+
+```ini
+[Desktop Entry]
+Type=Application
+Name=Unleashed Pascal IDE (Qt6)
+Exec=/home/you/Bin/pascal-qt6/lazarus/lazarus
+Icon=/home/you/Bin/pascal-qt6/lazarus/images/ide_icon48x48.png
+Terminal=false
+Categories=Development;IDE;
+```
+
+### Updating
+
+```sh
+cd "$PREFIX/lazarus"
+git pull
+```
+
+Then run the build commands of step 2 again, without `git clone`.
+
 ## Links
 
 - Project website: https://unleashedpascal.org/

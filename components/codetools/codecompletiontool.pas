@@ -7736,6 +7736,23 @@ var
     end;
   end;
 
+  function IsAutoPropertyInitializer: boolean;
+  begin
+    Result:=(cmsAutoProperties in Scanner.CompilerModeSwitches)
+      and (Parts[ppParamList].StartPos<1) and AtomIsChar('=');
+  end;
+
+  function IsDirectedAutoProperty: boolean;
+  // accessor-less property followed by a readonly/writeonly directive
+  begin
+    Result:=(cmsAutoProperties in Scanner.CompilerModeSwitches)
+      and (Parts[ppReadWord].StartPos<1) and (Parts[ppWriteWord].StartPos<1)
+      and (CurPos.Flag=cafSemicolon);
+    if not Result then exit;
+    ReadNextAtom;
+    Result:=UpAtomIs('READONLY') or UpAtomIs('WRITEONLY');
+  end;
+
   procedure ResolveIndexType;
   var
     ExprType: TExpressionType;
@@ -8175,10 +8192,20 @@ begin
   PropType:=ReadPropertyType;
   // parse specifiers
   if CodeCompleteClassNode.Desc <> ctnDispinterface then begin
+    if IsAutoPropertyInitializer then begin
+      // `property X: T = value;` is complete, accessors would break it
+      Result:=true;
+      exit;
+    end;
     ReadIndexSpecifier;
     ReadReadSpecifier;
     ReadWriteSpecifier;
     ReadOptionalSpecifiers;
+    if IsDirectedAutoProperty then begin
+      // `property X: T; readonly;` is complete, accessors would break it
+      Result:=true;
+      exit;
+    end;
   end else begin
     if UpAtomIs('READONLY') or UpAtomIs('WRITEONLY') then
       ReadNextAtom;
