@@ -4502,6 +4502,13 @@ begin
   Rect.Top := Position.Y + 15;
   Rect.Right := Rect.Left + Rect.Right;
   Rect.Bottom := Rect.Top + Rect.Bottom;
+  // ActivateHint hides a window whose text changes. While dragging that is on
+  // every move, and on Wayland each show creates a new popup, which lags.
+  if (dfHasSized in FFlags) and FHintWindow.Visible then
+  begin
+    FHintWindow.Caption := AHint;
+    FHintWindow.Invalidate;
+  end;
   FHintWindow.ActivateHint(Rect, AHint);
 end;
 
