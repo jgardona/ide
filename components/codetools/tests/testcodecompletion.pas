@@ -67,6 +67,9 @@ type
     procedure TestCompleteProperty_AutoInitializer;
     procedure TestCompleteProperty_AutoInitializerReadOnly;
     procedure TestCompleteProperty_AutoNextToClassic;
+    procedure TestCompleteProperty_AutoPlain;
+    procedure TestCompleteProperty_AutoPlainSealedClass;
+    procedure TestCompleteProperty_AutoPlainRecord;
     // class completion: insert first method body between other classes
     procedure TestCompleteClass_Unit_NewClass;
     procedure TestCompleteClass_Unit_NewClass_BehindOldClass;
@@ -1985,7 +1988,7 @@ begin
     '  TBird = class',
     '  public',
     '    property Tag: string; readonly;',
-    '    property Wing: string;',
+    '    property Wing: string read fWing write SetWing;',
     '  end;',
     'implementation',
     'end.'],
@@ -2012,6 +2015,48 @@ begin
     '  fWing:=AValue;',
     'end;',
     'end.']);
+end;
+
+procedure TTestCodeCompletion.TestCompleteProperty_AutoPlain;
+begin
+  TestAutoPropertyUnchanged('TestCompleteProperty_AutoPlain',
+    'property Opening: integer;');
+end;
+
+procedure TTestCodeCompletion.TestCompleteProperty_AutoPlainSealedClass;
+var
+  Src: array of string;
+begin
+  Src:=['unit test1;',
+    '{$mode unleashed}',
+    'interface',
+    'type',
+    '  { TValve }',
+    '  TValve = class sealed(TObject)',
+    '  public',
+    '    property Opening: Integer;',
+    '    class property Total: Integer;',
+    '  end;',
+    'implementation',
+    'end.'];
+  Test('TestCompleteProperty_AutoPlainSealedClass',Src,8,1,Src);
+end;
+
+procedure TTestCodeCompletion.TestCompleteProperty_AutoPlainRecord;
+var
+  Src: array of string;
+begin
+  Src:=['unit test1;',
+    '{$mode unleashed}',
+    'interface',
+    'type',
+    '  { TWidget }',
+    '  TWidget = record',
+    '    property Size: Integer;',
+    '  end;',
+    'implementation',
+    'end.'];
+  Test('TestCompleteProperty_AutoPlainRecord',Src,7,1,Src);
 end;
 
 procedure TTestCodeCompletion.TestCompleteProperty_GenericDelphi;
