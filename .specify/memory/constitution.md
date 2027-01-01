@@ -1,0 +1,126 @@
+<!--
+Sync Impact Report
+==================
+Version change: (unfilled template) → 1.0.0
+Modified principles: none (initial adoption)
+Added principles:
+  I. Object-Oriented Design
+  II. SOLID Principles
+  III. Test-Driven Development
+  IV. Unleashed Pascal for New Code
+  V. Pascal Naming and Formatting
+  VI. Semantic Versioning
+  VII. Documentation and Release Notes
+Added sections: Technical Constraints, Development Workflow and Quality Gates, Governance
+Removed sections: none
+Follow-up TODOs:
+  - TODO(PROJECT_VERSION): choose the first SemVer number of the project and where it is recorded.
+  - Create unleashed/docs/RELEASE_NOTES.md with the first change made under this constitution.
+-->
+
+# Unleashed Pascal IDE Constitution
+
+## Core Principles
+
+### I. Object-Oriented Design
+
+- New behavior MUST be modeled with classes and interfaces that own their state.
+- Fields MUST be private or protected and exposed through properties or methods.
+- New mutable global variables and new free-standing routines that operate on shared state MUST
+  NOT be added. Stateless helpers and framework entry points (such as `Register`) are allowed.
+- Every object MUST have a clear owner responsible for freeing it.
+
+Rationale: a large, long-lived IDE codebase stays maintainable when state and behavior are local.
+
+### II. SOLID Principles
+
+- **Single responsibility**: a class MUST have one reason to change.
+- **Open/closed**: behavior MUST be extended through inheritance, interfaces, events or
+  registration rather than by adding type switches to existing classes.
+- **Liskov substitution**: a descendant MUST honor the contract of its ancestor.
+- **Interface segregation**: interfaces MUST be small; no class is forced to implement methods it
+  does not use.
+- **Dependency inversion**: business logic MUST depend on abstractions, and its collaborators MUST
+  be replaceable in tests.
+
+Rationale: these rules keep new code testable and limit the reach of each change.
+
+### III. Test-Driven Development (NON-NEGOTIABLE)
+
+- A test MUST be written and seen to fail before the production code that makes it pass.
+- Work MUST follow the red, green, refactor cycle.
+- Every bug fix MUST start with a test that reproduces the bug.
+- Tests MUST use FPCUnit and MUST run headless where the code under test allows it.
+- Logic MUST be separated from visual controls so that it can be tested. Behavior that cannot be
+  automated (painting, widgetset specifics) MUST have recorded manual verification steps.
+
+Rationale: tests written first define the expected behavior and guard a fork that keeps merging
+upstream changes.
+
+### IV. Unleashed Pascal for New Code
+
+- Every new unit, program and test MUST use Unleashed mode (`{$mode unleashed}`, set in the file or
+  inherited from its package).
+- Edits to existing files MUST keep the mode of the file. Converting a file is a separate change.
+
+Rationale: the IDE exists to support the language and should use it, while upstream files must stay
+easy to merge.
+
+### V. Pascal Naming and Formatting
+
+- Identifiers MUST use PascalCase, with the Pascal prefixes `T` (types), `I` (interfaces),
+  `E` (exceptions), `F` (fields) and `A` (parameters).
+- Reserved words MUST be lowercase.
+- Indentation MUST be two spaces, without tabs, with standard Pascal `begin`/`end` block layout.
+- Changes to existing files MUST NOT reformat lines unrelated to the change.
+
+Rationale: consistent code is easier to review, and unrelated reformatting causes merge conflicts.
+
+### VI. Semantic Versioning
+
+- The project version MUST follow `MAJOR.MINOR.PATCH`.
+- MAJOR: incompatible changes to a public API, a package interface or a stored configuration
+  format. MINOR: backward-compatible features. PATCH: backward-compatible fixes.
+- Every released change MUST advance the version according to the highest-impact change in it.
+- The project version is distinct from the upstream Lazarus version in
+  `ide/packages/ideconfig/version.inc`, which MUST NOT be changed for this purpose.
+
+Rationale: users and package authors need to know what an upgrade can break.
+
+### VII. Documentation and Release Notes
+
+- Every change that users or developers can observe MUST update the affected documentation in the
+  same change, including `README.md` and `unleashed/docs/`.
+- Every change MUST add an entry to `unleashed/docs/RELEASE_NOTES.md` under the version it belongs
+  to, or under "Unreleased".
+
+Rationale: documentation written with the change is accurate; documentation deferred is lost.
+
+## Technical Constraints
+
+- The project is a fork of Lazarus and builds only with the Unleashed Pascal compiler.
+- Code MUST work on Linux and Windows. Platform-specific code paths MUST be justified.
+- Changes to upstream Lazarus code MUST be as small and isolated as the task allows. New features
+  SHOULD live in their own units or `components/unleashed*` packages.
+- Principles I to V apply to new and modified code. Existing upstream code is not required to be
+  rewritten to comply.
+
+## Development Workflow and Quality Gates
+
+A change is complete only when all of these hold:
+
+1. Its tests were written first and now pass, along with the existing tests it can affect.
+2. The affected packages and the IDE build with the Unleashed Pascal compiler.
+3. Naming, formatting and compiler mode follow Principles IV and V.
+4. Documentation, release notes and, for a release, the version are updated.
+
+## Governance
+
+- This constitution takes precedence over other development practices in this project.
+- Amendments MUST be made to this file, state their reason, and update the version and date below.
+- The constitution version follows SemVer: MAJOR for removing or redefining a principle, MINOR for
+  adding or materially expanding one, PATCH for clarifications.
+- Every plan and code review MUST check compliance. A deviation MUST be justified in writing in
+  the plan or pull request.
+
+**Version**: 1.0.0 | **Ratified**: 2027-01-01 | **Last Amended**: 2027-01-01
