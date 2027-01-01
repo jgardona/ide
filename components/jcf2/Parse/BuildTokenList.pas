@@ -81,6 +81,9 @@ type
     function TryLiteralString(const pcToken: TSourceToken;
       const pcDelimiter: Char): boolean;
     function TryMultiLineLiteralString(const pcToken: TSourceToken): boolean;
+    function InterpolatedStringLength(const piStart: integer): integer;
+    function TryInterpolatedString(const pcToken: TSourceToken): boolean;
+    function TryBacktickString(const pcToken: TSourceToken): boolean;
 
     function TryNumber(const pcToken: TSourceToken): boolean;
     function TryHexNumber(const pcToken: TSourceToken): boolean;
@@ -184,6 +187,10 @@ var
     if TryWhiteSpace(lcNewToken) then
       exit;
     if TryMultiLineLiteralString(lcNewToken) then
+      exit;
+    if TryInterpolatedString(lcNewToken) then
+      exit;
+    if TryBacktickString(lcNewToken) then
       exit;
     if TryLiteralString(lcNewToken, NativeSingleQuote) then
       exit;
@@ -520,7 +527,7 @@ begin
 
   if (liCount>=3) and Odd(liCount) then
   begin
-    liAux := liCount + 1;
+    liAux := liCount;
     while ForwardChar(liAux) in NativeTabSpace do
       inc(liAux);
     if not CharIsReturn(ForwardChar(liAux)) then
@@ -563,6 +570,130 @@ begin
   end;
 end;
 
+
+{ length of the Unleashed interpolated string whose '$' is piStart characters
+  ahead, or 0 when it does not end on its line.
+  A placeholder holds an expression, which may have strings of its own, and
+  optionally a ':' followed by a format mask taken verbatim }
+function TBuildTokenList.InterpolatedStringLength(const piStart: integer): integer;
+var
+  liPos, liBrackets, liNested: integer;
+  lbHole, lbMask: boolean;
+  lch: Char;
+begin
+  Result := 0;
+  liPos := piStart + 2; // skip $'
+  liBrackets := 0;
+  lbHole := False;
+  lbMask := False;
+
+  repeat
+    lch := ForwardChar(liPos);
+    if (lch = #0) or CharIsReturn(lch) then
+      exit;
+
+    if not lbHole then
+    begin
+      // '' {{ and }} are escapes
+      if (lch in [NativeSingleQuote, '{', '}']) and (ForwardChar(liPos + 1) = lch) then
+        inc(liPos)
+      else if lch = NativeSingleQuote then
+        exit(liPos + 1 - piStart)
+      else if lch = '{' then
+      begin
+        lbHole := True;
+        lbMask := False;
+        liBrackets := 0;
+      end;
+    end
+    else if lch = '}' then
+      lbHole := False
+    else if not lbMask then
+    begin
+      if lch in ['(', '['] then
+        inc(liBrackets)
+      else if lch in [')', ']'] then
+        dec(liBrackets)
+      else if (lch = ':') and (liBrackets = 0) then
+        lbMask := True
+      else if (lch = '$') and (ForwardChar(liPos + 1) = NativeSingleQuote) then
+      begin
+        liNested := InterpolatedStringLength(liPos);
+        if liNested = 0 then
+          exit;
+        inc(liPos, liNested - 1);
+      end
+      else if lch = NativeSingleQuote then
+      begin
+        // a plain string; '' reads as two adjacent strings
+        repeat
+          inc(liPos);
+          lch := ForwardChar(liPos);
+          if (lch = #0) or CharIsReturn(lch) then
+            exit;
+        until lch = NativeSingleQuote;
+      end;
+    end;
+
+    inc(liPos);
+  until False;
+end;
+
+{ an Unleashed interpolated string is kept as one literal }
+function TBuildTokenList.TryInterpolatedString(const pcToken: TSourceToken): boolean;
+var
+  liLength: integer;
+begin
+  Result := False;
+  if (Current <> '$') or (ForwardChar(1) <> NativeSingleQuote) then
+    exit;
+
+  liLength := InterpolatedStringLength(0);
+  if liLength = 0 then
+    exit;
+
+  Result := True;
+  pcToken.TokenType := ttQuotedLiteralString;
+  pcToken.SourceCode := CurrentChars(liLength);
+  Consume(liLength);
+end;
+
+{ multiline string between backticks, a doubled backtick is an escape }
+function TBuildTokenList.TryBacktickString(const pcToken: TSourceToken): boolean;
+const
+  BACKTICK = '`';
+var
+  liLength, liLine, liCol: integer;
+begin
+  Result := False;
+  if Current <> BACKTICK then
+    exit;
+
+  liLength := 1;
+  repeat
+    if ForwardChar(liLength) = #0 then
+    begin
+      FindLineCol(fsSourceCode, fiCurrentIndex, liLine, liCol);
+      pcToken.XPosition := liCol;
+      pcToken.YPosition := liLine;
+      raise TEParseError.Create(Format(lisMsgUnterminatedString, [BACKTICK]), pcToken);
+    end;
+
+    if ForwardChar(liLength) = BACKTICK then
+    begin
+      if ForwardChar(liLength + 1) <> BACKTICK then
+        break;
+      inc(liLength);
+    end;
+    inc(liLength);
+  until False;
+  inc(liLength); // the closing backtick
+
+  Result := True;
+  pcToken.TokenType := ttQuotedLiteralString;
+  pcToken.SourceCode := CurrentChars(liLength);
+  Consume(liLength);
+end;
 
 { complexities like 'Hello'#32'World' and #$12'Foo' are assemlbed in the parser }
 function TBuildTokenList.TryLiteralString(const pcToken: TSourceToken;
