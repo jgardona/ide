@@ -200,6 +200,7 @@ type
     // Unleashed statements
     function SoftStatementNext(const aWord: string): boolean;
     function TokenAfterBrackets: TTokenType;
+    function SoftPrefixNext(const aWord: string): boolean;
     function LockStatementNext: boolean;
     function MatchHasSubject: boolean;
     procedure RecogniseDeferStmnt;
@@ -211,6 +212,7 @@ type
     procedure RecogniseStructStmnt;
     procedure RecogniseWhileStmnt;
     procedure RecogniseWithStmnt;
+    procedure RecogniseWithClause;
     procedure RecogniseTryStatement;
     procedure RecogniseExceptionHandlerBlock;
     procedure RecogniseExceptionHandler;
@@ -1822,6 +1824,14 @@ begin
       Recognise(ttType);
     end;
 
+    // Unleashed "future of T"
+    if SameText(lc.SourceCode, 'future') and (lc2 <> nil) and (lc2.TokenType = ttOf) then
+    begin
+      Recognise(lc.TokenType);
+      Recognise(ttOf);
+      RecogniseType;
+    end
+    else
   { Adem Baba - used case for speed
       not sure this is faster. But it does avoid mixing tokentypes in the conditionals}
     case lc.TokenType of
@@ -3023,6 +3033,20 @@ begin
   begin
     RecogniseMatch(True);  // x := match y of ...
   end
+  else if SoftPrefixNext('autofree') or SoftPrefixNext('await') then
+  begin
+    Recognise(fcTokenList.FirstSolidTokenType);
+    RecogniseFactor;
+  end
+  else if SoftPrefixNext('async') then
+  begin
+    // "async F(x)" or a block: "async begin ... end"
+    Recognise(fcTokenList.FirstSolidTokenType);
+    if fcTokenList.FirstSolidTokenType in StructStatementWords then
+      RecogniseStatement
+    else
+      RecogniseFactor;
+  end
   else if (lt = ttOpenBracket) then
   begin
     Recognise(ttOpenBracket);
@@ -3472,7 +3496,14 @@ begin
   if not (lc.TokenType in BLOCK_END) then
   begin
 
-    if SoftStatementNext('defer') then
+    // "await w;", "async Proc;", "async begin", "sync x := 1;"
+    if SoftPrefixNext('await') or SoftPrefixNext('async') or
+      SoftPrefixNext('sync') then
+    begin
+      Recognise(fcTokenList.FirstSolidTokenType);
+      RecogniseStatement;
+    end
+    else if SoftStatementNext('defer') then
       RecogniseDeferStmnt
     else if SoftStatementNext('match') then
       RecogniseMatch(False)
@@ -3952,6 +3983,23 @@ begin
     result := not (lt in AFTER_IDENTIFIER);
 end;
 
+// is the first solid token the soft word aWord, followed by another word?
+// An identifier of that name is followed by an operator or punctuation instead.
+function TBuildParseTree.SoftPrefixNext(const aWord: string): boolean;
+const
+  // words that can follow an identifier
+  INFIX_WORDS: TTokenTypeSet = [ttAnd, ttOr, ttXor, ttShl, ttShr, ttDiv,
+    ttMod, ttIn, ttIs, ttAs, ttThen, ttDo, ttOf, ttTo, ttDownto, ttElse, ttEnd,
+    ttUntil, ttExcept, ttFinally, ttOtherwise];
+var
+  lt: TTokenType;
+begin
+  result := SameText(fcTokenList.FirstSolidToken.SourceCode, aWord);
+  if not result then exit;
+  lt := fcTokenList.SolidTokenType(2);
+  result := (lt in TextualTokens) and not (lt in INFIX_WORDS);
+end;
+
 // the type of the token after the bracket pair that starts at the second token
 function TBuildParseTree.TokenAfterBrackets: TTokenType;
 var
@@ -4190,6 +4238,29 @@ begin
   PopNode;
 end;
 
+// an expression, or the Unleashed "[var] name [: type] := expression"
+procedure TBuildParseTree.RecogniseWithClause;
+begin
+  if fcTokenList.FirstSolidTokenType = ttVar then
+  begin
+    Recognise(ttVar);
+    RecogniseIdentifier(False, idAllowDirectives);
+    if fcTokenList.FirstSolidTokenType = ttColon then
+    begin
+      Recognise(ttColon);
+      RecogniseType;
+    end;
+  end
+  else
+    RecogniseExpr(True);
+
+  if fcTokenList.FirstSolidTokenType = ttAssign then
+  begin
+    Recognise(ttAssign);
+    RecogniseExpr(True);
+  end;
+end;
+
 procedure TBuildParseTree.RecogniseWithStmnt;
 begin
   { WithStmt -> WITH IdentList DO Statement
@@ -4202,7 +4273,12 @@ begin
 
   //RecogniseIdentList;
   PushNode(nBlockHeaderExpr);
-  RecogniseExprList;
+  RecogniseWithClause;
+  while fcTokenList.FirstSolidTokenType = ttComma do
+  begin
+    Recognise(ttComma);
+    RecogniseWithClause;
+  end;
   PopNode;
 
   Recognise(ttDo);
@@ -6677,6 +6753,24 @@ begin
       RecogniseActualParams;
     exit;
   end;
+  // Unleashed: a variable declared at the call, "Q(var n: integer := 0)"
+  if lc.TokenType = ttVar then
+  begin
+    Recognise(ttVar);
+    RecogniseIdentifier(False, idAllowDirectives);
+    if fcTokenList.FirstSolidTokenType = ttColon then
+    begin
+      Recognise(ttColon);
+      RecogniseType;
+    end;
+    if fcTokenList.FirstSolidTokenType = ttAssign then
+    begin
+      Recognise(ttAssign);
+      RecogniseExpr(True);
+    end;
+    exit;
+  end;
+
   { all kinds of reserved words can sometimes be param names
     thanks to COM and named params
     See LittleTest43.pas }
