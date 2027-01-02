@@ -1,5 +1,12 @@
 # Spartan - Release Notes
 
+## 1.2.0
+
+### Spartan
+
+- The application icon is easier to see at small sizes: at 48 pixels and less it is now a flat,
+  gold yellow helmet with a red crest. Larger icons and pictures keep the detailed helmet.
+
 ## 1.1.0
 
 ### Spartan

@@ -128,7 +128,7 @@ end;
 function TBrandGenerator.IconArt(ASize: Integer): string;
 begin
   // the ornaments of the detailed helmet turn into a blur in small icons
-  if ASize <= 32 then
+  if ASize <= 48 then
     Result := FRoot + 'images/spartan/helmet-small.svg'
   else
     Result := FRoot + 'images/spartan/helmet.svg';

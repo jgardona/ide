@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Proposal C: simple gold helmet on a red badge -->
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <rect x="1.5" y="1.5" width="61" height="61" rx="15" fill="#C8102E" stroke="#5A0712" stroke-width="3"/>
+  <g stroke="#2A0F08" stroke-width="3" stroke-linejoin="round">
+    <path fill="#FFFFFF" d="M12 24C13 11 24 6 34 7C48 8 57 18 56 33C56 40 54 45 51 48C47 42 47 36 47 31L30 18Z"/>
+    <path fill="#FFC531" d="M13 34C13 22 22 16 32 16C43 16 50 24 50 36C50 44 47 48 49 52L51 56L36 56L34 44L31 47L30 55C25 58 19 58 13 57L15 41Z"/>
+  </g>
+  <path fill="#2A0F08" d="M15 32C20 30 28 30 33 32C33 39 28 41 23 39L22 45L21 56L16 56L19 39L15 37Z"/>
+</svg>

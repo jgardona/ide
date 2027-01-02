@@ -267,10 +267,11 @@ begin
   try
     Generator.BuildIcons;
     for var Entry in ['helmet-small.svg:16', 'helmet-small.svg:24', 'helmet-small.svg:32',
-      'helmet.svg:48', 'helmet.svg:256', 'helmet.svg:1024'] do
+      'helmet-small.svg:48', 'helmet.svg:64', 'helmet.svg:256', 'helmet.svg:1024'] do
       AssertTrue(Entry, Log.IndexOf(Entry) >= 0);
     AssertEquals('no detailed 16 px', -1, Log.IndexOf('helmet.svg:16'));
     AssertEquals('no detailed 32 px', -1, Log.IndexOf('helmet.svg:32'));
+    AssertEquals('no detailed 48 px', -1, Log.IndexOf('helmet.svg:48'));
   finally
     Generator.Free;
     Log.Free;

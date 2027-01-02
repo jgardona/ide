@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Proposal D: the current small helmet without the gold cheek border or crest stripe, in gold yellow -->
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="96 40 890 890">
+  <g stroke="#120905" stroke-width="22" stroke-linejoin="round">
+    <path fill="#C1121F" d="M178 196C258 80 420 40 576 70C780 120 900 300 892 470C888 560 870 600 866 620C896 720 900 820 860 906C796 880 760 780 760 640L740 440C690 300 570 230 440 240C380 248 320 280 290 310Z"/>
+    <path fill="#FFC531" d="M306 390C340 320 420 290 500 292C640 296 724 400 718 540C712 600 680 660 706 716L770 790C700 800 610 780 590 720L584 620C560 580 520 590 506 640L522 766C470 850 380 900 240 930C260 860 280 760 286 650L440 590C390 580 330 590 268 600C270 520 280 440 306 390Z"/>
+    <path fill="#FFC531" d="M316 390L226 730L262 722L322 470Z"/>
+  </g>
+</svg>
